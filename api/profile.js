@@ -18,8 +18,8 @@ const MAX_BREED = 80;
 const MAX_AGE = 30;
 
 // The chip values the modal offers. Anything else is dropped.
-const LOVES = ['walks', 'food', 'swimming', 'other dogs', 'toys', 'cuddles', 'learning tricks', 'car rides', 'sleeping'];
-const STRUGGLES = ['pulling on lead', 'rainy days', 'weight', 'anxiety', 'allergies', 'grooming', 'health issues', 'car', 'nail trimming', 'being left alone', 'other'];
+const LOVES = ['treats', 'swimming', 'other dogs', 'plush toys', 'cuddles', 'learning tricks', 'sleeping', 'walks', 'relaxing with music', 'going on holidays'];
+const STRUGGLES = ['pulling on lead', 'storms', 'weight', 'anxiety', 'allergies', 'grooming', 'health issues', 'car', 'nail trimming', 'being left alone', 'other'];
 const MAX_OTHER = 80;
 
 const DAYS_IN_MONTH = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
