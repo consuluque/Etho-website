@@ -614,7 +614,7 @@
           <input type="hidden" name="dogBirthdayDay" value="">
           <button type="button" class="profile__input profile__select" role="combobox"
                   aria-haspopup="listbox" aria-expanded="false" aria-controls="day-listbox"
-                  aria-label="Day" data-picker-trigger><span data-picker-label>Day</span></button>
+                  aria-label="Day (optional)" data-picker-trigger><span data-picker-label>Day (optional)</span></button>
           <ul class="picker__list" id="day-listbox" role="listbox" aria-label="Day" hidden data-picker-list></ul>
         </div>
         <div class="picker is-empty" data-picker="month">
@@ -652,10 +652,9 @@
     </div>
 
     <div class="profile__step" role="group" data-step="struggles" data-optional hidden>
-      <h2 class="profile__question" data-question="Last thing, what does {dog} struggle with?"></h2>
+      <h2 class="profile__question" data-question="What does {dog} struggle with?"></h2>
       <p class="profile__hint">Pick as many as you like.</p>
       <div class="profile__chips">
-        <button type="button" class="chip" data-chip="being left alone" data-chip-group="struggles" aria-pressed="false">Being left alone</button>
         <button type="button" class="chip" data-chip="pulling on lead" data-chip-group="struggles" aria-pressed="false">Pulling on lead</button>
         <button type="button" class="chip" data-chip="rainy days" data-chip-group="struggles" aria-pressed="false">Rainy days</button>
         <button type="button" class="chip" data-chip="weight" data-chip-group="struggles" aria-pressed="false">Weight</button>
@@ -665,12 +664,20 @@
         <button type="button" class="chip" data-chip="health issues" data-chip-group="struggles" aria-pressed="false">Health issues</button>
         <button type="button" class="chip" data-chip="car" data-chip-group="struggles" aria-pressed="false">Car</button>
         <button type="button" class="chip" data-chip="nail trimming" data-chip-group="struggles" aria-pressed="false">Nail trimming</button>
+        <button type="button" class="chip" data-chip="being left alone" data-chip-group="struggles" aria-pressed="false">Being left alone</button>
         <button type="button" class="chip" data-chip="other" data-chip-group="struggles" aria-pressed="false">Other</button>
       </div>
       <!-- Shown while "Other" is pressed: what else they struggle with. -->
       <input class="profile__input" type="text" name="strugglesOther" maxlength="80" autocomplete="off"
              enterkeyhint="done" aria-label="What else do they struggle with?"
              placeholder="Tell us what" data-other-for="struggles" hidden>
+    </div>
+
+    <div class="profile__step" role="group" data-step="postcode" data-optional hidden>
+      <h2 class="profile__question" data-question="Lastly, where does {dog} hang out?"></h2>
+      <input class="profile__input" type="text" name="postcode" maxlength="10" autocomplete="postal-code"
+             autocapitalize="characters" enterkeyhint="done" aria-label="Postcode" placeholder="Postcode">
+      <p class="profile__error" data-step-error aria-live="polite"></p>
     </div>
 
     <p class="profile__error" data-profile-error aria-live="polite"></p>
@@ -693,7 +700,7 @@
 <script src="js/meta-pixel.js?v=20261026b"></script>
 <script src="js/landing.js?v=20261111b"></script>
 <script src="js/breeds.js?v=20261103"></script>
-<script src="js/profile.js?v=20261103"></script>
+<script src="js/profile.js?v=20261129"></script>
 <script src="js/scenes.js?v=20261030h"></script>
 <script src="js/home.js?v=20261030h"></script>
 </body>

@@ -19,7 +19,7 @@ const MAX_AGE = 30;
 
 // The chip values the modal offers. Anything else is dropped.
 const LOVES = ['walks', 'food', 'swimming', 'other dogs', 'toys', 'cuddles', 'learning tricks', 'car rides', 'sleeping'];
-const STRUGGLES = ['being left alone', 'pulling on lead', 'rainy days', 'weight', 'anxiety', 'allergies', 'grooming', 'health issues', 'car', 'nail trimming', 'other'];
+const STRUGGLES = ['pulling on lead', 'rainy days', 'weight', 'anxiety', 'allergies', 'grooming', 'health issues', 'car', 'nail trimming', 'being left alone', 'other'];
 const MAX_OTHER = 80;
 
 const DAYS_IN_MONTH = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
@@ -120,14 +120,23 @@ function validateProfile(body) {
     row.dog_age = Math.round(age * 2) / 2;
   }
 
+  // The month alone is enough; a day needs its month.
   const day = Number(body.dogBirthdayDay || 0);
   const month = Number(body.dogBirthdayMonth || 0);
   if (day || month) {
     const valid = Number.isInteger(month) && month >= 1 && month <= 12
-      && Number.isInteger(day) && day >= 1 && day <= DAYS_IN_MONTH[month - 1];
-    if (!valid) return { error: 'Please choose a real day and month for the birthday.' };
-    row.dog_birthday_day = day;
+      && (!day || (Number.isInteger(day) && day >= 1 && day <= DAYS_IN_MONTH[month - 1]));
+    if (!valid) return { error: 'Please choose a real month, and day if you like, for the birthday.' };
     row.dog_birthday_month = month;
+    if (day) row.dog_birthday_day = day;
+  }
+
+  const postcode = cleanString(body.postcode, 10);
+  if (postcode) {
+    if (!/^[A-Za-z0-9][A-Za-z0-9 -]{1,9}$/.test(postcode)) {
+      return { error: 'Please enter a valid postcode.' };
+    }
+    row.postcode = postcode.toUpperCase();
   }
 
   row.loves = pickChips(body.loves, LOVES);
