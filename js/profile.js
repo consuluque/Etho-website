@@ -267,16 +267,28 @@
       control.focus();
       return false;
     }
-    // Birthday: both parts or neither, and a real date.
+    // Birthday: the month on its own is fine, the day is optional, but a
+    // day needs its month and has to exist in it.
     if (step.dataset.step === 'dogBirthday') {
       const day = Number(dayInput.value);
       const month = Number(monthInput.value);
       const daysIn = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-      if ((day || month) && !(day && month && day <= daysIn[month - 1])) {
-        error.textContent = 'Please choose a real day and month, or skip this one.';
-        (day ? pickers.month : pickers.day).root.querySelector('[data-picker-trigger]').focus();
+      if (day && !month) {
+        error.textContent = 'Please choose a month too, or skip this one.';
+        pickers.month.root.querySelector('[data-picker-trigger]').focus();
         return false;
       }
+      if (day && day > daysIn[month - 1]) {
+        error.textContent = 'That month doesn’t have that many days.';
+        pickers.day.root.querySelector('[data-picker-trigger]').focus();
+        return false;
+      }
+    }
+    if (step.dataset.step === 'postcode' && form.postcode.value.trim()
+        && !/^[A-Za-z0-9][A-Za-z0-9 -]{1,9}$/.test(form.postcode.value.trim())) {
+      error.textContent = 'Please enter a valid postcode, or skip this one.';
+      form.postcode.focus();
+      return false;
     }
     return true;
   }
@@ -347,6 +359,7 @@
       loves: chipValues('loves'),
       struggles: chipValues('struggles'),
       strugglesOther: form.strugglesOther.value.trim(),
+      postcode: form.postcode.value.trim().toUpperCase(),
       form: signupForm,
     };
 
