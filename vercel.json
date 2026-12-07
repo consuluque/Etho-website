@@ -15,12 +15,7 @@
     { "source": "/terms", "destination": "/terms.html" },
     { "source": "/partners", "destination": "/partners.html" },
     { "source": "/host", "destination": "/host.html" },
-    { "source": "/host-1", "destination": "/host-1.html" },
-    { "source": "/host-2", "destination": "/host-2.html" },
-    { "source": "/host-3", "destination": "/host-3.html" },
-    { "source": "/host-4", "destination": "/host-4.html" },
-    { "source": "/host-5", "destination": "/host-5.html" },
-    { "source": "/host-5-site", "destination": "/host-5-site.html" }
+    { "source": "/host-site", "destination": "/host-site.html" }
   ],
   "headers": [
     {

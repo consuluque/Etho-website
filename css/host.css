@@ -1,202 +1,27 @@
-/* host.html only: a mobile-first page in the home page's voice (cream,
-   Manrope titles and text, pill buttons) but built from
-   inset rounded panels rather than a video. Three sections: the hero,
-   the offer, the close. */
-
-body.host {
-  background: var(--page);
-  /* No Soyuz Grotesk on this page: titles are Manrope, heavy and tight. */
-  --title-font: 'Manrope', sans-serif;
-  --title-weight: 700;
-  --title-spacing: -0.04em;
-}
-.host main { display: block; }
-
-/* ---- nav ---- */
-.host-nav {
-  position: relative;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  gap: clamp(14px, 3vw, 28px);
-  padding: clamp(14px, 2.4vw, 24px) clamp(20px, 3.5vw, 48px);
-}
-.host-nav__mark { margin-right: auto; display: block; line-height: 0; }
-.host-nav__mark img { height: 22px; width: auto; }
-.host-nav__link { font-size: var(--type-small); font-weight: 600; color: var(--muted); }
-.host-nav__link:hover { color: var(--ink); }
-
-/* ---- buttons ---- */
-.host-btn { text-align: center; white-space: nowrap; }
-.host-btn--sm { font-size: 15px; padding: 11px 22px; }
-.host-btn--block { display: block; width: 100%; padding: 16px 24px; }
-
-/* ---- 1 hero ---- */
-.host-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  align-items: stretch;
-  gap: clamp(8px, 2vw, 32px);
-  margin: 0 clamp(8px, 1.2vw, 16px);
-  border-radius: 36px;
-  background: var(--panel);
-  overflow: hidden;
-}
-.host-hero__copy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: clamp(18px, 2.4vw, 28px);
-  padding: clamp(40px, 6vw, 96px) clamp(24px, 5vw, 80px);
-}
-.host-hero__title {
-  margin: 0;
-  max-width: 9ch;
-  font-family: var(--title-font);
-  font-weight: var(--title-weight);
-  font-size: var(--type-display);
-  line-height: 1;
-  letter-spacing: var(--title-spacing);
-  color: var(--ink);
-  text-wrap: balance;
-}
-.host-hero__sub {
-  margin: 0;
-  max-width: 28ch;
-  font-size: var(--type-lead);
-  line-height: 1.5;
-  color: var(--muted);
-  text-wrap: pretty;
-}
-.host-hero__photos {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(10px, 1.4vw, 20px);
-  align-items: start;
-  min-height: 520px;
-  max-height: 760px;
-  padding: clamp(16px, 2vw, 28px) clamp(16px, 2vw, 28px) 0 0;
-  overflow: hidden;
-}
-.host-hero__col { display: grid; gap: clamp(10px, 1.4vw, 20px); }
-.host-hero__col--down { margin-top: clamp(48px, 7vw, 112px); }
-.host-hero__col img { width: 100%; height: auto; object-fit: cover; border-radius: clamp(18px, 2vw, 28px); display: block; background: var(--page); }
-
-/* ---- 2 offer ---- */
-.host-offer {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(36px, 6vw, 96px);
-  margin: clamp(8px, 1.2vw, 16px);
-  padding: clamp(40px, 7vw, 112px) clamp(24px, 5vw, 80px);
-  border-radius: 36px;
-  background: #FFFFFF;
-}
-.host-offer__eyebrow { margin: 0; font-size: var(--type-small); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--eyebrow); }
-.host-offer__big {
-  margin: 8px 0 0;
-  font-family: var(--title-font);
-  font-weight: var(--title-weight);
-  font-size: clamp(120px, 22vw, 300px);
-  line-height: 0.85;
-  letter-spacing: var(--title-spacing);
-  color: var(--ink);
-}
-.host-offer__title { margin: 14px 0 0; font-family: var(--subtitle-font); font-weight: 600; font-size: var(--type-title); line-height: 1.12; letter-spacing: -0.02em; color: var(--ink); }
-.host-offer__sub { margin: 14px 0 0; max-width: 32ch; font-size: var(--type-lead); line-height: 1.5; color: var(--muted); }
-.host-offer__pitch { align-self: end; display: grid; gap: 18px; font-size: var(--type-lead); line-height: 1.5; color: var(--muted); }
-.host-offer__pitch p { margin: 0; }
-.host-offer__lead { font-weight: 600; color: var(--ink); }
-.host-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.host-chips li { padding: 9px 16px; border-radius: 999px; background: var(--page); font-size: 15px; font-weight: 600; color: var(--ink); }
-
-/* ---- 3 close ---- */
-.host-close {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(24px, 3.5vw, 40px);
-  padding: clamp(72px, 12vw, 160px) 20px clamp(24px, 4vw, 48px);
-  text-align: center;
-}
-.host-close__title { margin: 0; max-width: 11ch; font-family: var(--title-font); font-weight: var(--title-weight); font-size: var(--type-display); line-height: 1; letter-spacing: var(--title-spacing); color: var(--ink); text-wrap: balance; }
-.host .foot { padding-top: clamp(40px, 8vw, 80px); padding-bottom: calc(clamp(56px, 10vw, 96px) + 72px); }
-
-/* ---- sticky button (phones) ---- */
-.host-sticky {
-  position: fixed;
-  left: 0; right: 0; bottom: 0;
-  z-index: 40;
-  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-  background: rgba(247, 245, 240, 0.9);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-top: 1px solid var(--rule);
-  transform: translateY(0);
-  transition: transform 260ms var(--ease);
-}
-.host-sticky[hidden] { display: block; transform: translateY(110%); visibility: hidden; }
-.host-sticky.is-off { transform: translateY(110%); }
-@media (min-width: 761px) { .host-sticky { display: none !important; } }
-
-/* ---- phones ---- */
-@media (max-width: 760px) {
-  .host-nav { justify-content: center; }
-  .host-nav__mark { margin-right: 0; }
-  .host-nav__link, .host-nav .host-btn { display: none; }
-  .host-hero { grid-template-columns: 1fr; gap: 0; border-radius: 28px; }
-  .host-hero__copy { align-items: center; text-align: center; padding: 40px 24px 28px; }
-  .host-hero__title { max-width: 11ch; }
-  .host-hero__sub { max-width: 26ch; }
-  .host-hero__copy .host-btn { display: none; }
-  .host-hero__photos { min-height: 0; height: 360px; padding: 0 16px; }
-  .host-hero__col--down { margin-top: 40px; }
-  .host-offer { grid-template-columns: 1fr; gap: 32px; border-radius: 28px; padding: 40px 24px; }
-  .host-offer__pitch { align-self: start; }
-  .host-close__title { font-size: clamp(34px, 11vw, 46px); }
-}
-@media (min-width: 761px) and (max-width: 1000px) {
-  .host-hero__title { font-size: clamp(34px, 6vw, 56px); }
+/* Version 5, "Fur": the whole landing page lives inside a vertical tablet
+   resting in dog fur. The page scrolls inside the tablet. Manrope only. */
+html, /* A plain fur photograph fills the screen with the tablet resting on it. Landscape
+   screens use the landscape photograph; portrait screens the same photograph
+   turned upright. Both cover the screen, so there is no blur and no repeat. */
+body.h5 { --sh:max(100svh, calc(100vw / .7262)); --sw:calc(var(--sh) * .7262); --iw:60%; --ar:734 / 1158; --pad:3.5%; --br:7% / 4.4%; }
+.h5-bg { position:fixed; inset:0; overflow:hidden; }
+.h5-stage { position:absolute; left:50%; top:50%; height:var(--sh); width:var(--sw); transform:translate(-50%,-50%); }
+.h5-fur { position:absolute; inset:0; width:100%; height:100%; display:block; }
+.h5-ipad { position:absolute; left:50%; top:50%; width:var(--iw); aspect-ratio:var(--ar); transform:translate(-50%,-50%) rotate(-2.4deg); padding:var(--pad); box-sizing:border-box; border-radius:var(--br); background:#101010; box-shadow:0 0 0 2px #2b2b2b, 0 2px 6px rgba(30,15,8,.35), 0 24px 60px rgba(30,15,8,.5), 0 60px 120px rgba(30,15,8,.35); }
+.h5-ipad iframe { display:block; width:100%; height:100%; border:0; border-radius:3.4% / 2.3%; background:#141110; }
+@media (min-aspect-ratio: 1/1) {
+  body.h5 { --sw:max(100vw, calc(100svh * 1.377)); --sh:calc(var(--sw) * .7262); --iw:68%; --ar:1003 / 636; --pad:2.5%; --br:4.4% / 6.9%; }
+  .h5-stage { width:var(--sw); height:var(--sh); }
+  .h5-ipad iframe { border-radius:2.2% / 3.4%; }
 }
 
-/* The agreement box (the partner form's, from partners.css). */
-.agree {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 14px;
-  align-items: start;
-  padding: 16px 20px;
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.55);
-  box-shadow: 0 20px 50px rgba(35, 43, 36, 0.08);
-  font-size: var(--type-small);
-  line-height: 1.5;
-  color: var(--ink);
-  cursor: pointer;
-}
-.agree__input {
-  appearance: none;
-  -webkit-appearance: none;
-  display: grid;
-  place-content: center;
-  width: 24px;
-  height: 24px;
-  margin: 0;
-  border: 1.5px solid rgba(35, 43, 36, 0.3);
-  border-radius: 8px;
-  background: #FFFFFF;
-  cursor: pointer;
-  transition: background 0.15s var(--ease), border-color 0.15s var(--ease);
-}
-.agree__input:checked {
-  background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M2 7.5l3.2 3L12 3.5' fill='none' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat;
-  border-color: var(--ink);
-}
-.agree__input:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .agree__input { transition: none; }
-}
+/* White logo top centre, a frosted-glass "Become a host" button bottom centre. A soft
+   dark wash behind each keeps them readable over the pale fur. */
+.h5-bg::before, .h5-bg::after { content:''; position:absolute; left:0; right:0; z-index:2; pointer-events:none; }
+.h5-bg::before { top:0; height:150px; background:linear-gradient(180deg,rgba(30,16,8,.5),rgba(30,16,8,0)); }
+.h5-bg::after { bottom:0; height:170px; background:linear-gradient(0deg,rgba(30,16,8,.38),rgba(30,16,8,0)); }
+.h5-logo { position:fixed; z-index:10; top:22px; left:50%; transform:translateX(-50%); line-height:0; }
+.h5-logo img { display:block; height:16px; width:auto; filter:drop-shadow(0 1px 10px rgba(20,10,5,.4)); }
+.h5-cta { position:fixed; z-index:10; bottom:max(26px, env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); display:inline-flex; align-items:center; font:600 16px/1 'Manrope',sans-serif; padding:18px 34px; border-radius:999px; color:#323031; background:rgba(255,255,255,.58); backdrop-filter:blur(18px) saturate(140%); -webkit-backdrop-filter:blur(18px) saturate(140%); box-shadow:0 14px 40px rgba(30,16,8,.28); white-space:nowrap; transition:background .15s var(--ease); }
+.h5-cta:hover { background:rgba(255,255,255,.75); }
+@media (max-width:760px) { .h5-logo { top:18px; } .h5-logo img { height:15px; } .h5-cta { padding:16px 28px; font-size:15px; bottom:max(20px, env(safe-area-inset-bottom)); } }

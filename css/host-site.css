@@ -56,7 +56,7 @@ html:not(.h4-live) .h4-item { opacity:.9; }
   .h4-bottom .h4-pill { width:100%; justify-content:center; padding:16px; }
 }
 
-/* Inside the tablet on /host-5 the page has no header (the real one is outside the tablet),
+/* Inside the tablet on /host the page has no header (the real one is outside the tablet),
    so the list only needs to fade near the bottom bar. */
 .h4-embed .h4-clip { -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 40px,#000 calc(100% - 118px),transparent calc(100% - 86px)); mask-image:linear-gradient(180deg,transparent 0,#000 40px,#000 calc(100% - 118px),transparent calc(100% - 86px)); }
 @media (max-width:760px) { .h4-embed .h4-list { top:calc(17svh - var(--ih) / 2); } .h4-embed .h4-clip { -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30px); mask-image:linear-gradient(180deg,transparent 0,#000 30px); } }
@@ -136,3 +136,18 @@ html:not(.h4-live) .h4-item { opacity:.9; }
 /* Tablet on phones: smaller event names so they fit the narrow screen. */
 @media (max-width:760px) { body.h4.h4-embed { --ih:36px; } .h4-embed .h4-list { top:calc(22svh - var(--ih) / 2); } }
 @media (max-width:760px) { .h4-embed .h4-item { font-size:28px; } }
+
+/* Lighter sections two and three: warm cream and sand instead of black. */
+.h4-embed .h4-after { color:#141110; }
+.h4-embed .h4-after--steps { background:#F7F5F0; }
+.h4-embed .h4-after--steps .h4-after__in { padding-top:clamp(44px,7vw,88px); padding-bottom:clamp(44px,7vw,88px); }
+.h4-embed .h4-after--steps .h4-big { color:#141110; max-width:620px; }
+.h4-embed .h4-steps { border:0; display:grid; gap:12px; }
+.h4-embed .h4-steps li { background:#fff; border:1px solid rgba(20,17,16,.07); border-radius:22px; padding:clamp(20px,2.6vw,30px); grid-template-columns:clamp(52px,7vw,84px) 1fr; align-items:center; gap:14px; box-shadow:0 1px 0 rgba(20,17,16,.02); }
+.h4-embed .h4-steps span { color:#B5642E; font-weight:400; font-size:clamp(30px,4vw,48px); }
+.h4-embed .h4-steps--lg p { color:#141110; font-size:clamp(18px,2.1vw,27px); }
+.h4-embed .h4-end { background:#E9DFCF; }
+.h4-embed .h4-end .h4-after__in { padding-top:clamp(64px,10vw,130px); padding-bottom:clamp(110px,16vw,200px); }
+.h4-embed .h4-end .h4-big { color:#141110; }
+.h4-embed .h4-end p { color:rgba(20,17,16,.62); }
+@media (max-width:760px) { .h4-embed .h4-steps li { border-radius:18px; grid-template-columns:44px 1fr; } .h4-embed .h4-steps--lg p { font-size:17px; } }
