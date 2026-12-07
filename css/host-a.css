@@ -1,19 +1,8 @@
 /* Direction A, "The Dispatch": a New York magazine. Etho's cream paper and
-   ink, a high-contrast serif for the big lines, hairline rules, and
+   ink, Manrope, semibold and tight, for the big lines, hairline rules, and
    numbered chapters. Layout: one wide headline, then a two-column
    standfirst beside a portrait, then three ruled chapters, a ledger and a
    close. */
-
-@font-face {
-  font-family: 'Instrument Serif';
-  src: url('../assets/fonts/instrument-serif.woff2') format('woff2');
-  font-weight: 400; font-style: normal; font-display: swap;
-}
-@font-face {
-  font-family: 'Instrument Serif';
-  src: url('../assets/fonts/instrument-serif-italic.woff2') format('woff2');
-  font-weight: 400; font-style: italic; font-display: swap;
-}
 
 body.ha {
   --paper: #F7F5F0;
@@ -21,7 +10,7 @@ body.ha {
   --muted: rgba(50, 48, 49, 0.64);
   --rule: rgba(50, 48, 49, 0.2);
   --sepia: #8A7250;
-  --serif: 'Instrument Serif', 'Times New Roman', serif;
+  --display: 'Manrope', sans-serif;
   --gutter: clamp(20px, 4vw, 56px);
   background: var(--paper);
   color: var(--ink);
@@ -41,14 +30,14 @@ body.ha {
 .ha-hero { padding-top: clamp(40px, 7vw, 104px); }
 .ha-hero__title {
   margin: 0;
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(54px, 10.4vw, 168px);
-  line-height: 0.92;
-  letter-spacing: -0.025em;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(42px, 7.6vw, 118px);
+  line-height: 1;
+  letter-spacing: -0.05em;
   text-wrap: balance;
 }
-.ha-hero__title em { font-style: italic; color: var(--sepia); }
+.ha-hero__title em { color: var(--sepia); }
 .ha-hero__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); margin-top: clamp(36px, 6vw, 88px); align-items: start; }
 .ha-lede { margin: 0; font-size: clamp(19px, 1.9vw, 25px); line-height: 1.5; letter-spacing: -0.01em; }
 .ha-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: clamp(24px, 3vw, 36px); }
@@ -60,16 +49,16 @@ body.ha {
 /* three chapters */
 .ha-chapters { margin-top: clamp(72px, 11vw, 160px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 64px); }
 .ha-chapter { padding-top: 18px; border-top: 1px solid var(--ink); }
-.ha-chapter__no { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--sepia); }
-.ha-chapter h2 { margin: 14px 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 3.4vw, 50px); line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
+.ha-chapter__no { font-size: 14px; font-weight: 700; letter-spacing: 0.1em; color: var(--sepia); }
+.ha-chapter h2 { margin: 14px 0 0; font-family: var(--display); font-weight: 600; font-size: clamp(26px, 2.5vw, 36px); line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
 .ha-chapter p { margin: 16px 0 0; font-size: 17px; line-height: 1.6; color: var(--muted); max-width: 38ch; }
 
 /* range: what events look like */
 .ha-range { margin-top: clamp(72px, 11vw, 160px); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 80px); align-items: end; }
-.ha-range__list { margin: 0; padding: 0; list-style: none; font-family: var(--serif); font-size: clamp(38px, 5.6vw, 88px); line-height: 1.02; letter-spacing: -0.025em; }
+.ha-range__list { margin: 0; padding: 0; list-style: none; font-family: var(--display); font-size: clamp(30px, 4.6vw, 70px); font-weight: 600; line-height: 1.04; letter-spacing: -0.045em; }
 .ha-range__list li { padding: 0.12em 0; border-bottom: 1px solid var(--rule); }
 .ha-range__list li:first-child { border-top: 1px solid var(--ink); }
-.ha-range__list em { color: var(--sepia); }
+.ha-range__list em { font-style: normal; color: var(--sepia); }
 .ha-range__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .ha-range__photos img { display: block; height: auto; width: 100%; object-fit: cover; border-radius: 4px; }
 .ha-range__photos img:first-child { aspect-ratio: 3 / 4; }
@@ -78,17 +67,17 @@ body.ha {
 /* ledger */
 .ha-ledger { margin-top: clamp(72px, 11vw, 160px); }
 .ha-ledger__head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
-.ha-ledger__head h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 4vw, 56px); letter-spacing: -0.02em; }
+.ha-ledger__head h2 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(26px, 3vw, 42px); letter-spacing: -0.04em; }
 .ha-ledger__head span { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .ha-ledger dl { margin: 0; }
 .ha-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px 48px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
-.ha-row dt { font-family: var(--serif); font-size: clamp(24px, 2.6vw, 36px); line-height: 1.1; letter-spacing: -0.01em; }
+.ha-row dt { font-weight: 600; font-size: clamp(20px, 2vw, 28px); line-height: 1.15; letter-spacing: -0.03em; }
 .ha-row dd { margin: 0; font-size: 17px; line-height: 1.55; color: var(--muted); max-width: 52ch; }
 
 /* close */
 .ha-close { margin-top: clamp(88px, 14vw, 200px); text-align: center; }
-.ha-close h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(60px, 13vw, 220px); line-height: 0.9; letter-spacing: -0.03em; }
-.ha-close h2 em { font-style: italic; color: var(--sepia); }
+.ha-close h2 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(44px, 10.5vw, 168px); line-height: 0.98; letter-spacing: -0.055em; }
+.ha-close h2 em { color: var(--sepia); }
 .ha-close .btn-solid { margin-top: clamp(28px, 4vw, 48px); padding: 18px 44px; font-size: 18px; }
 .ha-close p { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
 .ha .foot { padding-top: clamp(64px, 10vw, 120px); padding-bottom: clamp(48px, 8vw, 80px); }
@@ -104,3 +93,4 @@ body.ha {
   .ha-range__photos img:last-child { margin-top: 32px; }
   .ha-dateline span:last-child { display: none; }
 }
+.ha em { font-style: normal; }
