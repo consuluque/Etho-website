@@ -1,17 +1,21 @@
 /* Version 5, "Fur": the whole landing page lives inside a vertical tablet
    resting in dog fur. The page scrolls inside the tablet. Manrope only. */
-html, body.h5 { margin:0; height:100%; overflow:hidden; background:#d8cdbf; }
-body.h5 { --ipad:min(94vw, 55svh); --sw:max(calc(var(--ipad) / .589), 76svh); }
+html, /* The fur photograph is portrait; for landscape screens it is turned on its
+   side, and the tablet (a stand-in laid over the one in the photograph) turns
+   with it. Both stages cover the screen, so there is no blur and no repeat. */
+body.h5 { --sh:max(100svh, calc(100vw * 1.3334)); --ix:50.2%; --iy:50.4%; --iw:58.9%; --ar:640 / 1010; --pad:3.4%; --fl:0; --ft:81.5%; --fw:100%; --fh:18.5%; --fd:180deg; }
 .h5-bg { position:fixed; inset:0; overflow:hidden; }
-.h5-blur { position:absolute; left:-10%; top:-10%; width:120%; height:120%; object-fit:cover; filter:blur(26px); }
-.h5-stage { position:absolute; left:50%; top:50%; width:var(--sw); height:calc(var(--sw) * 4 / 3); transform:translate(-50%,-50%); -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent); mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent); }
+.h5-stage { position:absolute; left:50%; top:50%; height:var(--sh); width:calc(var(--sh) * .75); transform:translate(-50%,-50%); }
 .h5-fur { position:absolute; inset:0; width:100%; height:100%; display:block; }
-.h5-ipad { position:absolute; left:50.2%; top:50.4%; width:58.9%; aspect-ratio:640 / 1010; transform:translate(-50%,-50%) rotate(-2.4deg); padding:3.4% 3.4%; box-sizing:border-box; border-radius:7% / 4.4%; background:#101010; box-shadow:0 0 0 2px #2b2b2b, 0 40px 80px rgba(40,20,10,.45), 0 8px 20px rgba(40,20,10,.3); }
-.h5-ipad iframe { display:block; width:100%; height:100%; border:0; border-radius:3.6% / 2.3%; background:#F7F5F0; }
-.h5-front { position:absolute; left:0; top:81.5%; width:100%; height:18.5%; pointer-events:none; -webkit-mask-image:linear-gradient(180deg,transparent,#000 16%); mask-image:linear-gradient(180deg,transparent,#000 16%); }
+.h5-ipad { position:absolute; left:var(--ix); top:var(--iy); width:var(--iw); aspect-ratio:var(--ar); transform:translate(-50%,-50%) rotate(-2.4deg); padding:var(--pad); box-sizing:border-box; border-radius:7% / 4.4%; background:#101010; box-shadow:0 0 0 2px #2b2b2b, 0 40px 80px rgba(40,20,10,.45), 0 8px 20px rgba(40,20,10,.3); }
+.h5-ipad iframe { display:block; width:100%; height:100%; border:0; border-radius:3% / 4%; background:#141110; }
+.h5-front { position:absolute; left:var(--fl); top:var(--ft); width:var(--fw); height:var(--fh); pointer-events:none; -webkit-mask-image:linear-gradient(var(--fd),transparent,#000 40%); mask-image:linear-gradient(var(--fd),transparent,#000 40%); }
+@media (min-aspect-ratio: 1/1) {
+  body.h5 { --sw:max(100vw, calc(100svh * 1.3334)); --ix:50.4%; --iy:49.8%; --iw:69.8%; --ar:1010 / 640; --pad:2.55%; --fl:84.46%; --ft:0; --fw:15.54%; --fh:100%; --fd:90deg; }
+  .h5-stage { width:var(--sw); height:calc(var(--sw) * .75); }
+}
 .h5-top { position:fixed; z-index:10; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center; padding:12px clamp(12px,2.4vw,32px); pointer-events:none; }
 .h5-top > * { pointer-events:auto; }
 .h5-pill { display:inline-flex; align-items:center; height:44px; padding:0 22px; border-radius:999px; background:rgba(255,255,255,.82); border:1px solid rgba(50,48,49,.1); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); font:600 15px/1 'Manrope',sans-serif; color:#323031; }
 .h5-pill--logo img { height:18px; width:auto; }
 .h5-pill--dark { background:#161514; color:#fff; border-color:transparent; }
-@media (max-width:760px){ .h5-stage{ top:calc(50% + 26px); } }
