@@ -137,15 +137,16 @@ html:not(.h4-live) .h4-item { opacity:.9; }
 @media (max-width:760px) { body.h4.h4-embed { --ih:36px; } .h4-embed .h4-list { top:calc(22svh - var(--ih) / 2); } }
 @media (max-width:760px) { .h4-embed .h4-item { font-size:28px; } }
 
-/* Sections two and three, dark: step cards, then a photo closing. */
+/* Sections two and three, dark: roomy step cards, then a quiet closing. */
 .h4-embed .h4-after--steps { background:#141110; }
-.h4-embed .h4-after--steps .h4-after__in { padding-top:clamp(48px,7vw,96px); padding-bottom:clamp(40px,6vw,80px); }
-.h4-embed .h4-steps { border:0; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; counter-reset:s; }
-.h4-embed .h4-steps li { display:flex; flex-direction:column; justify-content:space-between; gap:clamp(36px,6vw,84px); min-height:clamp(200px,24vw,300px); padding:clamp(18px,2.2vw,28px); border:1px solid rgba(247,245,240,.1); border-radius:24px; background:linear-gradient(160deg,#241e1b 0%,#181412 70%); }
-.h4-embed .h4-steps span { display:inline-grid; flex:none; place-items:center; width:42px; height:42px; border-radius:50%; background:#F7F5F0; color:#141110; font:600 13px/1 'Manrope',sans-serif; letter-spacing:0; }
-.h4-embed .h4-steps--lg p { font-size:clamp(16px,1.7vw,23px); line-height:1.22; max-width:none; }
-.h4-embed .h4-end { position:relative; background:#141110 url(../assets/images/host/poodle-wide.webp) center 30%/cover no-repeat; min-height:clamp(420px,60vw,640px); display:flex; align-items:flex-end; }
-.h4-embed .h4-end::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg,#141110 0%,rgba(20,17,16,.15) 40%,rgba(20,17,16,.78) 100%); }
-.h4-embed .h4-end .h4-after__in { position:relative; width:100%; padding-top:0; padding-bottom:clamp(60px,10vw,120px); }
-.h4-embed .h4-end p { color:rgba(247,245,240,.78); }
-@media (max-width:760px) { .h4-embed .h4-steps { grid-template-columns:1fr; } .h4-embed .h4-steps li { flex-direction:row; align-items:center; min-height:0; gap:16px; border-radius:20px; } .h4-embed .h4-steps--lg p { font-size:17px; } }
+.h4-embed .h4-after--steps .h4-after__in { padding-top:clamp(56px,8vw,104px); padding-bottom:clamp(48px,7vw,96px); }
+.h4-embed .h4-after--steps .h4-big { margin-bottom:clamp(32px,5vw,64px); }
+.h4-embed .h4-steps { border:0; display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.h4-embed .h4-steps li { display:flex; flex-direction:column; justify-content:space-between; gap:clamp(40px,6vw,88px); min-height:clamp(210px,25vw,310px); padding:clamp(22px,2.6vw,34px); border:1px solid rgba(247,245,240,.1); border-radius:24px; background:linear-gradient(160deg,#241e1b 0%,#181412 70%); }
+.h4-embed .h4-steps span { display:inline-grid; flex:none; place-items:center; width:40px; height:40px; border-radius:50%; background:#F7F5F0; color:#141110; font:600 12px/1 'Manrope',sans-serif; letter-spacing:0; }
+.h4-embed .h4-steps--lg p { font-size:clamp(16px,1.7vw,22px); line-height:1.3; letter-spacing:-.025em; max-width:none; }
+.h4-embed .h4-end { background:#141110; }
+.h4-embed .h4-end .h4-after__in { padding-top:clamp(56px,9vw,120px); padding-bottom:clamp(120px,18vw,220px); border-top:1px solid rgba(247,245,240,.1); margin:0 clamp(18px,4vw,56px); padding-left:0; padding-right:0; }
+.h4-embed .h4-end .h4-big { font-size:clamp(34px,5.4vw,72px); margin-bottom:clamp(14px,2vw,22px); }
+.h4-embed .h4-end p { font-size:clamp(16px,1.7vw,22px); color:rgba(247,245,240,.6); }
+@media (max-width:760px) { .h4-embed .h4-steps { grid-template-columns:1fr; } .h4-embed .h4-steps li { min-height:0; gap:22px; padding:24px; border-radius:22px; } .h4-embed .h4-steps--lg p { font-size:18px; } }
