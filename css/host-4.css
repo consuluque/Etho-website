@@ -125,3 +125,4 @@ html:not(.h4-live) .h4-item { opacity:.9; }
 .h4-closing__cta { display:flex; flex-wrap:wrap; gap:12px; }
 .h4-closing__cta .h4-pill { justify-self:auto; padding:17px 30px; font-size:16px; }
 @media (max-width:760px) { .h4-row { grid-template-columns:1fr; gap:12px; } .h4-closing__cta .h4-pill { padding:15px 24px; font-size:15px; } }
+.h4-embed .h4-after--steps .h4-after__in { padding-bottom:clamp(56px,8vw,96px); }
