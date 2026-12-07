@@ -3,17 +3,18 @@
 html, /* A plain fur photograph fills the screen with the tablet resting on it. Landscape
    screens use the landscape photograph; portrait screens the same photograph
    turned upright. Both cover the screen, so there is no blur and no repeat. */
-body.h5 { --sh:max(100svh, calc(100vw * 1.7768)); --iw:78%; --ar:734 / 1158; --pad:4.5%; --br:7% / 4.4%; --sw:calc(var(--sh) * .5628); }
+body.h5 { --sh:max(100svh, calc(100vw / .7262)); --sw:calc(var(--sh) * .7262); --iw:60%; --ar:734 / 1158; --pad:3.5%; --br:7% / 4.4%; }
 .h5-bg { position:fixed; inset:0; overflow:hidden; }
 .h5-stage { position:absolute; left:50%; top:50%; height:var(--sh); width:var(--sw); transform:translate(-50%,-50%); }
 .h5-fur { position:absolute; inset:0; width:100%; height:100%; display:block; }
 .h5-ipad { position:absolute; left:50%; top:50%; width:var(--iw); aspect-ratio:var(--ar); transform:translate(-50%,-50%) rotate(-2.4deg); padding:var(--pad); box-sizing:border-box; border-radius:var(--br); background:#101010; box-shadow:0 0 0 2px #2b2b2b, 0 2px 6px rgba(30,15,8,.35), 0 24px 60px rgba(30,15,8,.5), 0 60px 120px rgba(30,15,8,.35); }
 .h5-ipad iframe { display:block; width:100%; height:100%; border:0; border-radius:3.4% / 2.3%; background:#141110; }
 @media (min-aspect-ratio: 1/1) {
-  body.h5 { --sw:max(100vw, calc(100svh * 1.7768)); --sh:calc(var(--sw) * .5628); --iw:60%; --ar:1003 / 636; --pad:2.2%; --br:4.4% / 6.9%; }
+  body.h5 { --sw:max(100vw, calc(100svh * 1.377)); --sh:calc(var(--sw) * .7262); --iw:68%; --ar:1003 / 636; --pad:2.5%; --br:4.4% / 6.9%; }
   .h5-stage { width:var(--sw); height:var(--sh); }
   .h5-ipad iframe { border-radius:2.2% / 3.4%; }
 }
+
 /* White logo top centre, a frosted-glass "Become a host" button bottom centre. A soft
    dark wash behind each keeps them readable over the pale fur. */
 .h5-bg::before, .h5-bg::after { content:''; position:absolute; left:0; right:0; z-index:2; pointer-events:none; }
