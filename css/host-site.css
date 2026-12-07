@@ -137,17 +137,15 @@ html:not(.h4-live) .h4-item { opacity:.9; }
 @media (max-width:760px) { body.h4.h4-embed { --ih:36px; } .h4-embed .h4-list { top:calc(22svh - var(--ih) / 2); } }
 @media (max-width:760px) { .h4-embed .h4-item { font-size:28px; } }
 
-/* Lighter sections two and three: warm cream and sand instead of black. */
-.h4-embed .h4-after { color:#141110; }
-.h4-embed .h4-after--steps { background:#F7F5F0; }
-.h4-embed .h4-after--steps .h4-after__in { padding-top:clamp(44px,7vw,88px); padding-bottom:clamp(44px,7vw,88px); }
-.h4-embed .h4-after--steps .h4-big { color:#141110; max-width:620px; }
-.h4-embed .h4-steps { border:0; display:grid; gap:12px; }
-.h4-embed .h4-steps li { background:#fff; border:1px solid rgba(20,17,16,.07); border-radius:22px; padding:clamp(20px,2.6vw,30px); grid-template-columns:clamp(52px,7vw,84px) 1fr; align-items:center; gap:14px; box-shadow:0 1px 0 rgba(20,17,16,.02); }
-.h4-embed .h4-steps span { color:#B5642E; font-weight:400; font-size:clamp(30px,4vw,48px); }
-.h4-embed .h4-steps--lg p { color:#141110; font-size:clamp(18px,2.1vw,27px); }
-.h4-embed .h4-end { background:#E9DFCF; }
-.h4-embed .h4-end .h4-after__in { padding-top:clamp(64px,10vw,130px); padding-bottom:clamp(110px,16vw,200px); }
-.h4-embed .h4-end .h4-big { color:#141110; }
-.h4-embed .h4-end p { color:rgba(20,17,16,.62); }
-@media (max-width:760px) { .h4-embed .h4-steps li { border-radius:18px; grid-template-columns:44px 1fr; } .h4-embed .h4-steps--lg p { font-size:17px; } }
+/* Sections two and three, dark: step cards, then a photo closing. */
+.h4-embed .h4-after--steps { background:#141110; }
+.h4-embed .h4-after--steps .h4-after__in { padding-top:clamp(48px,7vw,96px); padding-bottom:clamp(40px,6vw,80px); }
+.h4-embed .h4-steps { border:0; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; counter-reset:s; }
+.h4-embed .h4-steps li { display:flex; flex-direction:column; justify-content:space-between; gap:clamp(36px,6vw,84px); min-height:clamp(200px,24vw,300px); padding:clamp(18px,2.2vw,28px); border:1px solid rgba(247,245,240,.1); border-radius:24px; background:linear-gradient(160deg,#241e1b 0%,#181412 70%); }
+.h4-embed .h4-steps span { display:inline-grid; flex:none; place-items:center; width:42px; height:42px; border-radius:50%; background:#F7F5F0; color:#141110; font:600 13px/1 'Manrope',sans-serif; letter-spacing:0; }
+.h4-embed .h4-steps--lg p { font-size:clamp(16px,1.7vw,23px); line-height:1.22; max-width:none; }
+.h4-embed .h4-end { position:relative; background:#141110 url(../assets/images/host/poodle-wide.webp) center 30%/cover no-repeat; min-height:clamp(420px,60vw,640px); display:flex; align-items:flex-end; }
+.h4-embed .h4-end::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg,#141110 0%,rgba(20,17,16,.15) 40%,rgba(20,17,16,.78) 100%); }
+.h4-embed .h4-end .h4-after__in { position:relative; width:100%; padding-top:0; padding-bottom:clamp(60px,10vw,120px); }
+.h4-embed .h4-end p { color:rgba(247,245,240,.78); }
+@media (max-width:760px) { .h4-embed .h4-steps { grid-template-columns:1fr; } .h4-embed .h4-steps li { flex-direction:row; align-items:center; min-height:0; gap:16px; border-radius:20px; } .h4-embed .h4-steps--lg p { font-size:17px; } }
