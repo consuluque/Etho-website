@@ -17,6 +17,7 @@ body.h5 { --sh:max(100svh, calc(100vw * 1.7768)); --iw:78%; --ar:734 / 1158; --p
 .h5-top { position:fixed; z-index:10; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center; padding:12px clamp(12px,2.4vw,32px); pointer-events:none; }
 .h5-top > * { pointer-events:auto; }
 .h5-pill { display:inline-flex; align-items:center; height:44px; padding:0 22px; border-radius:999px; background:rgba(255,255,255,.82); border:1px solid rgba(50,48,49,.1); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); font:600 15px/1 'Manrope',sans-serif; color:#323031; }
+.h5-pill--logo { background:#161514; border-color:transparent; }
 .h5-pill--logo img { height:18px; width:auto; }
 .h5-pill--dark { background:#161514; color:#fff; border-color:transparent; }
 @media (max-width:760px) { .h5-top { padding:10px 12px; } .h5-pill { height:31px; padding:0 15px; font-size:10.5px; } .h5-pill--logo img { height:12.6px; } }
