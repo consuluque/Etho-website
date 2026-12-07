@@ -69,68 +69,19 @@ body.host {
   color: var(--muted);
   text-wrap: pretty;
 }
-.host-hero__stage {
-  position: relative;
-  display: flex;
-  justify-content: center;
+.host-hero__photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(10px, 1.4vw, 20px);
+  align-items: start;
   min-height: 520px;
+  max-height: 760px;
+  padding: clamp(16px, 2vw, 28px) clamp(16px, 2vw, 28px) 0 0;
   overflow: hidden;
 }
-
-/* The phone: Etho's cards as a dog parent sees them. */
-.hphone {
-  position: absolute;
-  top: clamp(32px, 4vw, 64px);
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(310px, 78%);
-  padding: 10px 10px 0;
-  border-radius: 46px 46px 0 0;
-  background: #0E0F0C;
-  box-shadow: 0 30px 80px rgba(50, 48, 49, 0.22);
-}
-.hphone > * { background: #FBFAF6; }
-.hphone__bar {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 54px;
-  padding: 6px 26px 0;
-  border-radius: 36px 36px 0 0;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ink);
-}
-.hphone__island { position: absolute; left: 50%; top: 12px; width: 88px; height: 26px; margin-left: -44px; border-radius: 14px; background: #0E0F0C; }
-.hphone__dots { width: 34px; height: 10px; border-radius: 4px; background: var(--ink); opacity: 0.85; }
-.hphone__head { margin: 0; padding: 6px 18px 12px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
-.hphone__cards { display: grid; gap: 18px; padding: 0 14px 24px; }
-.hp-card__img { position: relative; aspect-ratio: 16 / 11; border-radius: 18px; overflow: hidden; background: var(--panel); }
-.hp-card__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.hp-pill { position: absolute; top: 10px; left: 10px; padding: 5px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); font-size: 12px; font-weight: 700; color: var(--ink); }
-.hp-heart { position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, 0.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.5s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9.5c0 6-8 11-8 11z' fill='none' stroke='%23323031' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; }
-.hp-card__title { margin: 10px 2px 0; font-size: 15px; font-weight: 600; color: var(--ink); }
-.hp-card__meta { margin: 2px 2px 0; font-size: 13px; color: var(--muted); }
-
-/* A booking arriving: the host's side of the same event. */
-.hbook {
-  position: absolute;
-  left: clamp(8px, 4%, 40px);
-  bottom: clamp(60px, 14%, 110px);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 18px 12px 14px;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  box-shadow: 0 14px 40px rgba(50, 48, 49, 0.16);
-}
-.hbook__dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: #5BBF73; box-shadow: 0 0 0 5px rgba(91, 191, 115, 0.25); }
-.hbook__t { margin: 0; font-size: 13px; font-weight: 700; color: var(--ink); }
-.hbook__s { margin: 1px 0 0; font-size: 13px; color: var(--muted); }
+.host-hero__col { display: grid; gap: clamp(10px, 1.4vw, 20px); }
+.host-hero__col--down { margin-top: clamp(48px, 7vw, 112px); }
+.host-hero__col img { width: 100%; height: auto; object-fit: cover; border-radius: clamp(18px, 2vw, 28px); display: block; background: var(--page); }
 
 /* ---- 2 offer ---- */
 .host-offer {
@@ -199,9 +150,8 @@ body.host {
   .host-hero__title { max-width: 11ch; }
   .host-hero__sub { max-width: 26ch; }
   .host-hero__copy .host-btn { display: none; }
-  .host-hero__stage { min-height: 430px; }
-  .hphone { top: 8px; width: min(300px, 80%); }
-  .hbook { left: 4%; bottom: 40px; }
+  .host-hero__photos { min-height: 0; height: 360px; padding: 0 16px; }
+  .host-hero__col--down { margin-top: 40px; }
   .host-offer { grid-template-columns: 1fr; gap: 32px; border-radius: 28px; padding: 40px 24px; }
   .host-offer__pitch { align-self: start; }
   .host-close__title { font-size: clamp(34px, 11vw, 46px); }
