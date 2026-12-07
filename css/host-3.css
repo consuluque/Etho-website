@@ -1,0 +1,40 @@
+/* Version 3, "Frame": a full-bleed photographic hero inset in the page
+   as a rounded frame, a glass invitation card, a scroll-lit statement,
+   numbered steps and a closing photograph. All Manrope. */
+body.h3 { --paper:#F7F5F0; --ink:#323031; --muted:rgba(50,48,49,.62); --line:rgba(50,48,49,.14); --gutter:clamp(16px,4vw,56px); background:var(--paper); color:var(--ink); scroll-behavior:smooth; }
+:where(.h3) a { color:inherit; }
+.h3 .wrap { width:100%; max-width:1100px; margin:0 auto; padding-left:var(--gutter); padding-right:var(--gutter); }
+.h3-glassbtn { display:inline-flex; align-items:center; font:600 16px/1 'Manrope',sans-serif; padding:17px 32px; border-radius:999px; color:#fff; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.34); backdrop-filter:blur(18px) saturate(140%); -webkit-backdrop-filter:blur(18px) saturate(140%); cursor:pointer; transition:background .15s var(--ease); }
+.h3-glassbtn:hover { background:rgba(255,255,255,.3); }
+.h3-glassbtn--sm { padding:12px 22px; font-size:15px; }
+.h3-hero { position:relative; width:calc(100% - 20px); height:calc(100svh - 20px); min-height:600px; margin:10px auto 0; border-radius:clamp(24px,3vw,40px); overflow:hidden; color:#fff; display:flex; flex-direction:column; isolation:isolate; }
+.h3-hero__bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 40%; z-index:-2; }
+.h3-hero::after { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,rgba(26,22,18,.35) 0%,rgba(26,22,18,.2) 35%,rgba(26,22,18,.62) 100%); }
+.h3-nav { display:flex; align-items:center; justify-content:space-between; padding:18px clamp(18px,3vw,36px); }
+.h3-nav__logo { line-height:0; }
+.h3-nav__logo img { height:22px; width:auto; }
+.h3-hero__body { margin:auto 0 0; padding:0 var(--gutter) clamp(40px,7vh,84px); display:flex; flex-direction:column; align-items:center; text-align:center; gap:28px; }
+.h3-card { display:flex; flex-direction:column; align-items:center; gap:6px; padding:20px 34px 18px; border-radius:22px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28); backdrop-filter:blur(22px) saturate(140%); -webkit-backdrop-filter:blur(22px) saturate(140%); }
+.h3-card img { height:18px; width:auto; margin-bottom:8px; }
+.h3-card span { font-size:15px; font-weight:600; }
+.h3-card small { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.78); }
+.h3-hero h1 { font:500 clamp(44px,7.6vw,104px)/.98 'Manrope',sans-serif; letter-spacing:-.055em; margin:0; max-width:11ch; }
+.h3-eyebrow { font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:0 0 24px; }
+.h3-story { padding-top:clamp(80px,12vw,160px); text-align:center; }
+.h3-story .story__copy.h3-copy { font:500 clamp(24px,3.4vw,44px)/1.22 'Manrope',sans-serif; letter-spacing:-.04em; max-width:900px; margin:0 auto; }
+.h3-how { padding-top:clamp(80px,12vw,160px); }
+.h3-steps { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+.h3-steps li { display:grid; grid-template-columns:clamp(80px,14vw,200px) 1fr; align-items:start; gap:24px; padding:clamp(28px,4vw,48px) 0; border-bottom:1px solid var(--line); }
+.h3-steps span { font:300 clamp(44px,7vw,96px)/.9 'Manrope',sans-serif; letter-spacing:-.06em; color:rgba(50,48,49,.28); }
+.h3-steps h3 { font:500 clamp(24px,3vw,38px)/1.1 'Manrope',sans-serif; letter-spacing:-.04em; margin:0 0 10px; }
+.h3-steps p { margin:0; max-width:460px; font-size:16px; line-height:1.55; color:var(--muted); }
+.h3-close { position:relative; width:calc(100% - 20px); height:min(86svh,820px); min-height:520px; margin:clamp(80px,12vw,160px) auto 0; border-radius:clamp(24px,3vw,40px); overflow:hidden; display:flex; align-items:flex-end; justify-content:center; isolation:isolate; }
+.h3-close > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 35%; z-index:-1; }
+.h3-close__card { margin-bottom:clamp(20px,4vw,44px); width:min(460px,calc(100% - 32px)); padding:32px 28px 24px; text-align:center; color:#fff; border-radius:26px; background:rgba(30,26,22,.34); border:1px solid rgba(255,255,255,.26); backdrop-filter:blur(22px) saturate(140%); -webkit-backdrop-filter:blur(22px) saturate(140%); display:flex; flex-direction:column; align-items:center; gap:22px; }
+.h3-close h2 { font:500 clamp(28px,3.4vw,40px)/1.08 'Manrope',sans-serif; letter-spacing:-.045em; margin:0; }
+.h3-close small { font-size:12.5px; line-height:1.5; color:rgba(255,255,255,.78); }
+@media (max-width:640px) {
+  .h3-hero { min-height:560px; }
+  .h3-steps li { grid-template-columns:64px 1fr; gap:14px; }
+  .h3-card { padding:16px 26px 14px; }
+}

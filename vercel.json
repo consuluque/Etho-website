@@ -15,9 +15,9 @@
     { "source": "/terms", "destination": "/terms.html" },
     { "source": "/partners", "destination": "/partners.html" },
     { "source": "/host", "destination": "/host.html" },
-    { "source": "/host-a", "destination": "/host-a.html" },
-    { "source": "/host-b", "destination": "/host-b.html" },
-    { "source": "/host-c", "destination": "/host-c.html" }
+    { "source": "/host-1", "destination": "/host-1.html" },
+    { "source": "/host-2", "destination": "/host-2.html" },
+    { "source": "/host-3", "destination": "/host-3.html" }
   ],
   "headers": [
     {
