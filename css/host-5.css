@@ -20,7 +20,7 @@ body.h5 { --sh:max(100svh, calc(100vw * 1.7768)); --iw:78%; --ar:734 / 1158; --p
 .h5-bg::before { top:0; height:150px; background:linear-gradient(180deg,rgba(30,16,8,.5),rgba(30,16,8,0)); }
 .h5-bg::after { bottom:0; height:170px; background:linear-gradient(0deg,rgba(30,16,8,.38),rgba(30,16,8,0)); }
 .h5-logo { position:fixed; z-index:10; top:22px; left:50%; transform:translateX(-50%); line-height:0; }
-.h5-logo img { display:block; height:26px; width:auto; filter:drop-shadow(0 1px 10px rgba(20,10,5,.4)); }
+.h5-logo img { display:block; height:16px; width:auto; filter:drop-shadow(0 1px 10px rgba(20,10,5,.4)); }
 .h5-cta { position:fixed; z-index:10; bottom:max(26px, env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); display:inline-flex; align-items:center; font:600 16px/1 'Manrope',sans-serif; padding:18px 34px; border-radius:999px; color:#323031; background:rgba(255,255,255,.58); backdrop-filter:blur(18px) saturate(140%); -webkit-backdrop-filter:blur(18px) saturate(140%); box-shadow:0 14px 40px rgba(30,16,8,.28); white-space:nowrap; transition:background .15s var(--ease); }
 .h5-cta:hover { background:rgba(255,255,255,.75); }
-@media (max-width:760px) { .h5-logo { top:18px; } .h5-logo img { height:20px; } .h5-cta { padding:16px 28px; font-size:15px; bottom:max(20px, env(safe-area-inset-bottom)); } }
+@media (max-width:760px) { .h5-logo { top:18px; } .h5-logo img { height:15px; } .h5-cta { padding:16px 28px; font-size:15px; bottom:max(20px, env(safe-area-inset-bottom)); } }
