@@ -1,9 +1,15 @@
 /* host.html only: a mobile-first page in the home page's voice (cream,
-   Soyuz Grotesk titles, Manrope text, pill buttons) but built from
+   Manrope titles and text, pill buttons) but built from
    inset rounded panels rather than a video. Three sections: the hero,
    the offer, the close. */
 
-body.host { background: var(--page); }
+body.host {
+  background: var(--page);
+  /* No Soyuz Grotesk on this page: titles are Manrope, heavy and tight. */
+  --title-font: 'Manrope', sans-serif;
+  --title-weight: 700;
+  --title-spacing: -0.04em;
+}
 .host main { display: block; }
 
 /* ---- nav ---- */
@@ -15,13 +21,8 @@ body.host { background: var(--page); }
   gap: clamp(14px, 3vw, 28px);
   padding: clamp(14px, 2.4vw, 24px) clamp(20px, 3.5vw, 48px);
 }
-.host-nav__mark {
-  margin-right: auto;
-  font-family: var(--title-font);
-  font-size: 24px;
-  line-height: 1;
-  color: var(--ink);
-}
+.host-nav__mark { margin-right: auto; display: block; line-height: 0; }
+.host-nav__mark img { height: 22px; width: auto; }
 .host-nav__link { font-size: var(--type-small); font-weight: 600; color: var(--muted); }
 .host-nav__link:hover { color: var(--ink); }
 
@@ -55,7 +56,8 @@ body.host { background: var(--page); }
   font-family: var(--title-font);
   font-weight: var(--title-weight);
   font-size: var(--type-display);
-  line-height: 0.95;
+  line-height: 1;
+  letter-spacing: var(--title-spacing);
   color: var(--ink);
   text-wrap: balance;
 }
@@ -146,7 +148,8 @@ body.host { background: var(--page); }
   font-family: var(--title-font);
   font-weight: var(--title-weight);
   font-size: clamp(120px, 22vw, 300px);
-  line-height: 0.82;
+  line-height: 0.85;
+  letter-spacing: var(--title-spacing);
   color: var(--ink);
 }
 .host-offer__title { margin: 14px 0 0; font-family: var(--subtitle-font); font-weight: 600; font-size: var(--type-title); line-height: 1.12; letter-spacing: -0.02em; color: var(--ink); }
@@ -166,7 +169,7 @@ body.host { background: var(--page); }
   padding: clamp(72px, 12vw, 160px) 20px clamp(24px, 4vw, 48px);
   text-align: center;
 }
-.host-close__title { margin: 0; max-width: 11ch; font-family: var(--title-font); font-weight: var(--title-weight); font-size: var(--type-display); line-height: 0.95; color: var(--ink); text-wrap: balance; }
+.host-close__title { margin: 0; max-width: 11ch; font-family: var(--title-font); font-weight: var(--title-weight); font-size: var(--type-display); line-height: 1; letter-spacing: var(--title-spacing); color: var(--ink); text-wrap: balance; }
 .host .foot { padding-top: clamp(40px, 8vw, 80px); padding-bottom: calc(clamp(56px, 10vw, 96px) + 72px); }
 
 /* ---- sticky button (phones) ---- */
@@ -193,7 +196,7 @@ body.host { background: var(--page); }
   .host-nav__link, .host-nav .host-btn { display: none; }
   .host-hero { grid-template-columns: 1fr; gap: 0; border-radius: 28px; }
   .host-hero__copy { align-items: center; text-align: center; padding: 40px 24px 28px; }
-  .host-hero__title { max-width: 10ch; }
+  .host-hero__title { max-width: 11ch; }
   .host-hero__sub { max-width: 26ch; }
   .host-hero__copy .host-btn { display: none; }
   .host-hero__stage { min-height: 430px; }
@@ -201,6 +204,7 @@ body.host { background: var(--page); }
   .hbook { left: 4%; bottom: 40px; }
   .host-offer { grid-template-columns: 1fr; gap: 32px; border-radius: 28px; padding: 40px 24px; }
   .host-offer__pitch { align-self: start; }
+  .host-close__title { font-size: clamp(34px, 11vw, 46px); }
 }
 @media (min-width: 761px) and (max-width: 1000px) {
   .host-hero__title { font-size: clamp(34px, 6vw, 56px); }
