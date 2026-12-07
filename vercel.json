@@ -14,7 +14,10 @@
     { "source": "/privacy", "destination": "/privacy.html" },
     { "source": "/terms", "destination": "/terms.html" },
     { "source": "/partners", "destination": "/partners.html" },
-    { "source": "/host", "destination": "/host.html" }
+    { "source": "/host", "destination": "/host.html" },
+    { "source": "/host-a", "destination": "/host-a.html" },
+    { "source": "/host-b", "destination": "/host-b.html" },
+    { "source": "/host-c", "destination": "/host-c.html" }
   ],
   "headers": [
     {
