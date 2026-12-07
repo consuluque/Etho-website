@@ -89,3 +89,19 @@ html:not(.h4-live) .h4-item { opacity:.9; }
 /* In the tablet the outer page already has the call to action. */
 .h4-embed .h4-bottom { display:none; }
 .h4-embed .h4-clip { -webkit-mask-image:none; mask-image:none; }
+/* In the tablet the hero copy sits bottom left. */
+.h4-embed .h4-hero { top:auto; bottom:40px; left:52px; max-width:46%; }
+.h4-embed .h4-sticky::after { background:linear-gradient(180deg,rgba(20,14,12,.35) 0%,rgba(20,14,12,0) 24%,rgba(20,14,12,0) 45%,rgba(20,14,12,.72) 100%), linear-gradient(90deg,rgba(20,14,12,0) 40%,rgba(20,14,12,.3) 100%); }
+@media (max-width:760px) {
+  .h4-embed .h4-hero { top:auto; bottom:30px; left:30px; right:30px; max-width:none; }
+  .h4-embed .h4-list { top:calc(14svh - var(--ih) / 2); }
+}
+/* Hero copy bottom left, on the page and in the tablet. */
+.h4-hero { top:auto; bottom:clamp(34px,5vw,64px); max-width:min(480px,42%); }
+.h4-bottom p { display:none; }
+.h4-bottom { justify-content:flex-end; }
+.h4-sticky::after { background:linear-gradient(180deg,rgba(20,14,12,.5) 0%,rgba(20,14,12,0) 22%,rgba(20,14,12,0) 48%,rgba(20,14,12,.7) 100%), linear-gradient(90deg,rgba(20,14,12,0) 40%,rgba(20,14,12,.38) 100%); }
+@media (max-width:760px) {
+  .h4-hero { top:auto; bottom:108px; left:20px; right:20px; max-width:none; }
+  .h4-list { top:calc(15svh - var(--ih) / 2); }
+}
