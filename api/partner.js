@@ -27,8 +27,8 @@ const guards = require('./_lib/guards.js');
 const TAG = 'partner';
 const HONEYPOT_FIELD = 'hp_field';
 
-// partners.html names the button that opened the form.
-const KNOWN_FORMS = ['hero', 'footer', 'sticky'];
+// partners.html and host.html name the button that opened the form; host.html's start with "host-".
+const KNOWN_FORMS = ['hero', 'footer', 'sticky', 'host-nav', 'host-hero', 'host-footer'];
 
 // Past a couple of tries (a typo, a colleague on the same office
 // network) a connection is a script.
