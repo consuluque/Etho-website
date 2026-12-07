@@ -91,10 +91,10 @@
       banner.setAttribute('role', 'region');
       banner.setAttribute('aria-label', 'Cookie preferences');
       banner.innerHTML =
-        '<p class="consent__text">This site uses cookies. <a href="/privacy">Privacy policy</a></p>' +
+        '<p class="consent__text">We use cookies. <a href="/privacy">Privacy</a></p>' +
         '<div class="consent__actions">' +
-          '<button type="button" class="consent__btn" data-consent="denied">Decline</button>' +
-          '<button type="button" class="consent__btn consent__btn--yes" data-consent="granted">Accept</button>' +
+          '<button type="button" class="consent__btn" data-consent="denied">No thanks</button>' +
+          '<button type="button" class="consent__btn consent__btn--yes" data-consent="granted">I’m ok with cookies</button>' +
         '</div>';
       banner.addEventListener('click', function (evt) {
         var btn = evt.target.closest('[data-consent]');
