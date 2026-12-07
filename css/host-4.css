@@ -64,3 +64,28 @@ html:not(.h4-live) .h4-item { opacity:.9; }
 .h4-embed .h4-bottom { padding:24px 52px 74px; }
 .h4-embed .h4-list { left:58%; }
 @media (max-width:760px) { .h4-embed .h4-bottom { padding:20px 34px 64px; } .h4-embed .h4-list { left:34px; } }
+
+/* Hero copy */
+.h4-hero { position:absolute; z-index:4; left:clamp(18px,3vw,40px); top:clamp(72px,9vw,100px); max-width:min(470px,44%); }
+.h4-hero h1 { font:500 clamp(34px,4.2vw,60px)/1 'Manrope',sans-serif; letter-spacing:-.055em; margin:0; }
+.h4-hero p { margin:16px 0 0; max-width:380px; font-size:15px; line-height:1.5; font-weight:500; opacity:.88; }
+.h4-embed .h4-hero { top:24px; left:52px; max-width:46%; }
+.h4-embed .h4-hero h1 { font-size:clamp(28px,4vw,46px); }
+.h4-embed .h4-hero p { font-size:12.5px; margin-top:10px; }
+@media (max-width:760px) {
+  .h4-hero, .h4-embed .h4-hero { top:62px; left:20px; right:20px; max-width:none; }
+  .h4-embed .h4-hero { top:24px; left:34px; right:34px; }
+  .h4-hero h1, .h4-embed .h4-hero h1 { font-size:30px; }
+  .h4-hero p, .h4-embed .h4-hero p { font-size:12.5px; margin-top:10px; }
+  .h4-list, .h4-embed .h4-list { top:calc(40svh - var(--ih) / 2); }
+  .h4-embed .h4-clip, .h4-clip { -webkit-mask-image:none; mask-image:none; }
+}
+@media (max-width:760px) {
+  .h4-embed .h4-hero h1 { font-size:25px; }
+  .h4-embed .h4-hero p { font-size:11.5px; line-height:1.4; }
+  .h4-embed .h4-list { top:calc(45svh - var(--ih) / 2); }
+}
+
+/* In the tablet the outer page already has the call to action. */
+.h4-embed .h4-bottom { display:none; }
+.h4-embed .h4-clip { -webkit-mask-image:none; mask-image:none; }

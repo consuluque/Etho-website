@@ -14,10 +14,13 @@ body.h5 { --sh:max(100svh, calc(100vw * 1.7768)); --iw:78%; --ar:734 / 1158; --p
   .h5-stage { width:var(--sw); height:var(--sh); }
   .h5-ipad iframe { border-radius:2.2% / 3.4%; }
 }
-.h5-top { position:fixed; z-index:10; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center; padding:12px clamp(12px,2.4vw,32px); pointer-events:none; }
-.h5-top > * { pointer-events:auto; }
-.h5-pill { display:inline-flex; align-items:center; height:44px; padding:0 22px; border-radius:999px; background:rgba(255,255,255,.82); border:1px solid rgba(50,48,49,.1); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); font:600 15px/1 'Manrope',sans-serif; color:#323031; }
-.h5-pill--logo { background:#161514; border-color:transparent; }
-.h5-pill--logo img { height:18px; width:auto; }
-.h5-pill--dark { background:#161514; color:#fff; border-color:transparent; }
-@media (max-width:760px) { .h5-top { padding:10px 12px; } .h5-pill { height:31px; padding:0 15px; font-size:10.5px; } .h5-pill--logo img { height:12.6px; } }
+/* White logo top centre, a frosted-glass "Become a host" button bottom centre. A soft
+   dark wash behind each keeps them readable over the pale fur. */
+.h5-bg::before, .h5-bg::after { content:''; position:absolute; left:0; right:0; z-index:2; pointer-events:none; }
+.h5-bg::before { top:0; height:150px; background:linear-gradient(180deg,rgba(30,16,8,.5),rgba(30,16,8,0)); }
+.h5-bg::after { bottom:0; height:170px; background:linear-gradient(0deg,rgba(30,16,8,.38),rgba(30,16,8,0)); }
+.h5-logo { position:fixed; z-index:10; top:22px; left:50%; transform:translateX(-50%); line-height:0; }
+.h5-logo img { display:block; height:26px; width:auto; filter:drop-shadow(0 1px 10px rgba(20,10,5,.4)); }
+.h5-cta { position:fixed; z-index:10; bottom:max(26px, env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); display:inline-flex; align-items:center; font:600 16px/1 'Manrope',sans-serif; padding:18px 34px; border-radius:999px; color:#323031; background:rgba(255,255,255,.58); backdrop-filter:blur(18px) saturate(140%); -webkit-backdrop-filter:blur(18px) saturate(140%); box-shadow:0 14px 40px rgba(30,16,8,.28); white-space:nowrap; transition:background .15s var(--ease); }
+.h5-cta:hover { background:rgba(255,255,255,.75); }
+@media (max-width:760px) { .h5-logo { top:18px; } .h5-logo img { height:20px; } .h5-cta { padding:16px 28px; font-size:15px; bottom:max(20px, env(safe-area-inset-bottom)); } }

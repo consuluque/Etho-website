@@ -23,7 +23,7 @@
     items.forEach((el, i) => {
       const d = Math.abs(i - idx);
       el.style.opacity = d < 0.5 ? 1 : Math.max(0.14, 1 - d * 0.3).toFixed(2);
-      if (narrow.matches && (i - idx > 3.3 || idx - i > 2.4)) el.style.opacity = 0;
+      if (narrow.matches && (i - idx > 2.6 || idx - i > 0.7)) el.style.opacity = 0;
       el.classList.toggle('is-on', d < 0.5);
     });
   }
