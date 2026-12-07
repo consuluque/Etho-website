@@ -126,3 +126,13 @@ html:not(.h4-live) .h4-item { opacity:.9; }
 .h4-closing__cta .h4-pill { justify-self:auto; padding:17px 30px; font-size:16px; }
 @media (max-width:760px) { .h4-row { grid-template-columns:1fr; gap:12px; } .h4-closing__cta .h4-pill { padding:15px 24px; font-size:15px; } }
 .h4-embed .h4-after--steps .h4-after__in { padding-bottom:clamp(56px,8vw,96px); }
+/* Tablet page: three plain steps, then one closing statement. */
+.h4-steps--lg li { align-items:start; }
+.h4-steps--lg p { margin:0; max-width:560px; font:500 clamp(20px,2.4vw,32px)/1.2 'Manrope',sans-serif; letter-spacing:-.035em; color:#F7F5F0; }
+.h4-end .h4-after__in { padding-top:clamp(32px,6vw,88px); padding-bottom:clamp(100px,16vw,200px); }
+.h4-end .h4-big { margin-bottom:14px; }
+.h4-end p { margin:0; font-size:clamp(16px,1.6vw,20px); color:rgba(247,245,240,.66); }
+@media (max-width:760px) { .h4-steps--lg li { grid-template-columns:48px 1fr; } .h4-steps--lg p { font-size:19px; } }
+/* Tablet on phones: smaller event names so they fit the narrow screen. */
+@media (max-width:760px) { body.h4.h4-embed { --ih:36px; } .h4-embed .h4-list { top:calc(22svh - var(--ih) / 2); } }
+@media (max-width:760px) { .h4-embed .h4-item { font-size:28px; } }
