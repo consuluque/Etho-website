@@ -1,50 +1,210 @@
-/* host.html only, on top of the home page's styles (styles.css, home.css):
-   the same video hero, scroll-lit paragraph and footer. What is new is
-   the founding-host offer, the hero button, and the agreement box on
-   the host form's last question. */
+/* host.html only: a mobile-first page in the home page's voice (cream,
+   Soyuz Grotesk titles, Manrope text, pill buttons) but built from
+   inset rounded panels rather than a video. Three sections: the hero,
+   the offer, the close. */
 
-.host-cta { text-align: center; }
-.on-dark .host-cta { background: #FFFFFF; color: var(--ink); }
-.host-cta--ink { background: var(--ink); color: #FFFFFF; }
+body.host { background: var(--page); }
+.host main { display: block; }
 
-.host-offer {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: clamp(32px, 8vw, 112px) clamp(20px, 5vw, 64px) clamp(96px, 16vw, 200px);
+/* ---- nav ---- */
+.host-nav {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 3vw, 28px);
+  padding: clamp(14px, 2.4vw, 24px) clamp(20px, 3.5vw, 48px);
+}
+.host-nav__mark {
+  margin-right: auto;
+  font-family: var(--title-font);
+  font-size: 24px;
+  line-height: 1;
+  color: var(--ink);
+}
+.host-nav__link { font-size: var(--type-small); font-weight: 600; color: var(--muted); }
+.host-nav__link:hover { color: var(--ink); }
+
+/* ---- buttons ---- */
+.host-btn { text-align: center; white-space: nowrap; }
+.host-btn--sm { font-size: 15px; padding: 11px 22px; }
+.host-btn--block { display: block; width: 100%; padding: 16px 24px; }
+
+/* ---- 1 hero ---- */
+.host-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: stretch;
+  gap: clamp(8px, 2vw, 32px);
+  margin: 0 clamp(8px, 1.2vw, 16px);
+  border-radius: 36px;
+  background: var(--panel);
+  overflow: hidden;
+}
+.host-hero__copy {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: clamp(18px, 2.5vw, 28px);
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(18px, 2.4vw, 28px);
+  padding: clamp(40px, 6vw, 96px) clamp(24px, 5vw, 80px);
 }
-.host-offer__eyebrow {
+.host-hero__title {
   margin: 0;
-  font-size: var(--type-small);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--eyebrow);
-}
-.host-offer__title {
-  margin: 0;
-  max-width: 13ch;
+  max-width: 9ch;
   font-family: var(--title-font);
   font-weight: var(--title-weight);
   font-size: var(--type-display);
   line-height: 0.95;
-  text-wrap: balance;
   color: var(--ink);
+  text-wrap: balance;
 }
-.host-offer__sub {
+.host-hero__sub {
   margin: 0;
-  max-width: 34ch;
+  max-width: 28ch;
   font-size: var(--type-lead);
   line-height: 1.5;
   color: var(--muted);
   text-wrap: pretty;
 }
-.host-offer .host-cta { margin-top: clamp(6px, 1.5vw, 14px); }
+.host-hero__stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-height: 520px;
+  overflow: hidden;
+}
+
+/* The phone: Etho's cards as a dog parent sees them. */
+.hphone {
+  position: absolute;
+  top: clamp(32px, 4vw, 64px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(310px, 78%);
+  padding: 10px 10px 0;
+  border-radius: 46px 46px 0 0;
+  background: #0E0F0C;
+  box-shadow: 0 30px 80px rgba(50, 48, 49, 0.22);
+}
+.hphone > * { background: #FBFAF6; }
+.hphone__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 54px;
+  padding: 6px 26px 0;
+  border-radius: 36px 36px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.hphone__island { position: absolute; left: 50%; top: 12px; width: 88px; height: 26px; margin-left: -44px; border-radius: 14px; background: #0E0F0C; }
+.hphone__dots { width: 34px; height: 10px; border-radius: 4px; background: var(--ink); opacity: 0.85; }
+.hphone__head { margin: 0; padding: 6px 18px 12px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+.hphone__cards { display: grid; gap: 18px; padding: 0 14px 24px; }
+.hp-card__img { position: relative; aspect-ratio: 16 / 11; border-radius: 18px; overflow: hidden; background: var(--panel); }
+.hp-card__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hp-pill { position: absolute; top: 10px; left: 10px; padding: 5px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); font-size: 12px; font-weight: 700; color: var(--ink); }
+.hp-heart { position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, 0.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.5s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9.5c0 6-8 11-8 11z' fill='none' stroke='%23323031' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; }
+.hp-card__title { margin: 10px 2px 0; font-size: 15px; font-weight: 600; color: var(--ink); }
+.hp-card__meta { margin: 2px 2px 0; font-size: 13px; color: var(--muted); }
+
+/* A booking arriving: the host's side of the same event. */
+.hbook {
+  position: absolute;
+  left: clamp(8px, 4%, 40px);
+  bottom: clamp(60px, 14%, 110px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px 12px 14px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 14px 40px rgba(50, 48, 49, 0.16);
+}
+.hbook__dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: #5BBF73; box-shadow: 0 0 0 5px rgba(91, 191, 115, 0.25); }
+.hbook__t { margin: 0; font-size: 13px; font-weight: 700; color: var(--ink); }
+.hbook__s { margin: 1px 0 0; font-size: 13px; color: var(--muted); }
+
+/* ---- 2 offer ---- */
+.host-offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(36px, 6vw, 96px);
+  margin: clamp(8px, 1.2vw, 16px);
+  padding: clamp(40px, 7vw, 112px) clamp(24px, 5vw, 80px);
+  border-radius: 36px;
+  background: #FFFFFF;
+}
+.host-offer__eyebrow { margin: 0; font-size: var(--type-small); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--eyebrow); }
+.host-offer__big {
+  margin: 8px 0 0;
+  font-family: var(--title-font);
+  font-weight: var(--title-weight);
+  font-size: clamp(120px, 22vw, 300px);
+  line-height: 0.82;
+  color: var(--ink);
+}
+.host-offer__title { margin: 14px 0 0; font-family: var(--subtitle-font); font-weight: 600; font-size: var(--type-title); line-height: 1.12; letter-spacing: -0.02em; color: var(--ink); }
+.host-offer__sub { margin: 14px 0 0; max-width: 32ch; font-size: var(--type-lead); line-height: 1.5; color: var(--muted); }
+.host-offer__pitch { align-self: end; display: grid; gap: 18px; font-size: var(--type-lead); line-height: 1.5; color: var(--muted); }
+.host-offer__pitch p { margin: 0; }
+.host-offer__lead { font-weight: 600; color: var(--ink); }
+.host-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.host-chips li { padding: 9px 16px; border-radius: 999px; background: var(--page); font-size: 15px; font-weight: 600; color: var(--ink); }
+
+/* ---- 3 close ---- */
+.host-close {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(24px, 3.5vw, 40px);
+  padding: clamp(72px, 12vw, 160px) 20px clamp(24px, 4vw, 48px);
+  text-align: center;
+}
+.host-close__title { margin: 0; max-width: 11ch; font-family: var(--title-font); font-weight: var(--title-weight); font-size: var(--type-display); line-height: 0.95; color: var(--ink); text-wrap: balance; }
+.host .foot { padding-top: clamp(40px, 8vw, 80px); padding-bottom: calc(clamp(56px, 10vw, 96px) + 72px); }
+
+/* ---- sticky button (phones) ---- */
+.host-sticky {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 40;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background: rgba(247, 245, 240, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--rule);
+  transform: translateY(0);
+  transition: transform 260ms var(--ease);
+}
+.host-sticky[hidden] { display: block; transform: translateY(110%); visibility: hidden; }
+.host-sticky.is-off { transform: translateY(110%); }
+@media (min-width: 761px) { .host-sticky { display: none !important; } }
+
+/* ---- phones ---- */
+@media (max-width: 760px) {
+  .host-nav { justify-content: center; }
+  .host-nav__mark { margin-right: 0; }
+  .host-nav__link, .host-nav .host-btn { display: none; }
+  .host-hero { grid-template-columns: 1fr; gap: 0; border-radius: 28px; }
+  .host-hero__copy { align-items: center; text-align: center; padding: 40px 24px 28px; }
+  .host-hero__title { max-width: 10ch; }
+  .host-hero__sub { max-width: 26ch; }
+  .host-hero__copy .host-btn { display: none; }
+  .host-hero__stage { min-height: 430px; }
+  .hphone { top: 8px; width: min(300px, 80%); }
+  .hbook { left: 4%; bottom: 40px; }
+  .host-offer { grid-template-columns: 1fr; gap: 32px; border-radius: 28px; padding: 40px 24px; }
+  .host-offer__pitch { align-self: start; }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .host-hero__title { font-size: clamp(34px, 6vw, 56px); }
+}
 
 /* The agreement box (the partner form's, from partners.css). */
 .agree {
