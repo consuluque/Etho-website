@@ -91,10 +91,10 @@
       banner.setAttribute('role', 'region');
       banner.setAttribute('aria-label', 'Cookie preferences');
       banner.innerHTML =
-        '<p class="consent__text">We’d like to use a Meta cookie to see which of our Facebook and Instagram ads bring people to Etho. Nothing is shared with Meta unless you allow it. <a href="/privacy">Privacy policy</a></p>' +
+        '<p class="consent__text">We use cookies to understand how people find Etho. <a href="/privacy">Privacy policy</a></p>' +
         '<div class="consent__actions">' +
           '<button type="button" class="consent__btn" data-consent="denied">No thanks</button>' +
-          '<button type="button" class="consent__btn consent__btn--yes" data-consent="granted">Allow</button>' +
+          '<button type="button" class="consent__btn consent__btn--yes" data-consent="granted">I’m ok with cookies</button>' +
         '</div>';
       banner.addEventListener('click', function (evt) {
         var btn = evt.target.closest('[data-consent]');
