@@ -18,7 +18,7 @@ body.h3 { --paper:#F7F5F0; --ink:#323031; --muted:rgba(50,48,49,.62); --line:rgb
 .h3-card img { height:18px; width:auto; margin-bottom:8px; }
 .h3-card span { font-size:15px; font-weight:600; }
 .h3-card small { font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.78); }
-.h3-hero h1 { font:500 clamp(44px,7.6vw,104px)/.98 'Manrope',sans-serif; letter-spacing:-.055em; margin:0; max-width:12ch; }
+.h3-hero h1 { font:500 clamp(44px,7.6vw,104px)/.98 'Manrope',sans-serif; letter-spacing:-.055em; margin:0; max-width:15ch; }
 .h3-sub { margin:-8px 0 0; max-width:480px; font-size:clamp(15px,1.3vw,18px); line-height:1.5; color:rgba(255,255,255,.86); }
 .h3-eyebrow { font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:0 0 24px; }
 .h3-story { padding-top:clamp(80px,12vw,160px); text-align:center; }
