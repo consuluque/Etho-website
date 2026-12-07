@@ -97,5 +97,19 @@ body:has(> .consent:not([hidden])) .sticky-cta {
 .legal__inline-btn { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 480px) {
-  .consent { left: 16px; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; }
+  .consent {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .consent__actions { gap: 12px; }
+}
+/* Very narrow phones: let it wrap rather than overflow. */
+@media (max-width: 359px) {
+  .consent { flex-wrap: wrap; white-space: normal; gap: 6px 12px; }
 }
