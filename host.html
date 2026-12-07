@@ -7,7 +7,7 @@
 <meta name="description" content="Create unique dog events and invite thousands of dog parents on Etho. Publish for free, with low fees only on paid tickets.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://etho.pet/host">
-<meta name="theme-color" content="#F7F5F0">
+<meta name="theme-color" content="#323031">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Etho">
 <meta property="og:locale" content="en_AU">
@@ -27,68 +27,56 @@
 <link rel="stylesheet" href="css/landing.css?v=20261103">
 <link rel="stylesheet" href="css/home.css?v=20261030h">
 <link rel="stylesheet" href="css/consent.css?v=20261107b">
-<link rel="stylesheet" href="css/partners.css?v=20261125b">
-<link rel="stylesheet" href="css/host.css?v=20261207">
+<link rel="stylesheet" href="css/host.css?v=20261207b">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <div class="page">
 
-  <nav class="host-nav" aria-label="Primary">
-    <a class="host-nav__logo" href="/" aria-label="Etho"><img src="assets/images/etho%20logo%20dark.png" alt="Etho" height="22"></a>
-    <div class="host-nav__links">
-      <a class="host-nav__link" href="/">For dog parents</a>
-      <a class="btn-solid" href="mailto:maria@etho.pet?subject=Hosting%20on%20Etho" data-partner-open="host-nav">Become a host</a>
-    </div>
+  <nav class="site-nav site-nav--bare" aria-label="Primary">
+    <a class="site-nav__mark" href="/">etho</a>
   </nav>
 
-  <!-- 1 — Hero: the promise, one button, and three sample event cards
-       showing what a listing looks like to a dog parent. -->
-  <section class="host-hero" data-section="host_hero">
-    <h1 class="host-hero__title">Get paid to do what you love</h1>
-    <p class="host-hero__sub">Create unique dog events and invite thousands of dog parents on Etho.</p>
-    <div class="host-hero__cta"><a class="btn-solid" href="mailto:maria@etho.pet?subject=Hosting%20on%20Etho" data-partner-open="host-hero">Become a host</a></div>
-    <p class="host-hero__note">Free to join</p>
-
-    <div class="host-cards" aria-label="Examples of events hosted on Etho">
-      <div class="host-card">
-        <div class="host-card__img"><img src="assets/images/scenes/pupuccino-corgis.webp" alt="Three corgis with a pupcake" loading="lazy" decoding="async"><span class="host-card__when">Sat 10 am</span></div>
-        <p class="host-card__title">Puppuccino social at the café</p>
-        <p class="host-card__meta">Social · all sizes</p>
-      </div>
-      <div class="host-card">
-        <div class="host-card__img"><img src="assets/images/scenes/training.webp" alt="Dogs learning together in a training class" loading="lazy" decoding="async"><span class="host-card__when">Sun 8 am</span></div>
-        <p class="host-card__title">Calm-dog training workshop</p>
-        <p class="host-card__meta">Training · shy &amp; senior dogs</p>
-      </div>
-      <div class="host-card">
-        <div class="host-card__img"><img src="assets/images/scenes/wine.webp" alt="A dog-friendly garden bar" loading="lazy" decoding="async"><span class="host-card__when">Fri 5 pm</span></div>
-        <p class="host-card__title">Sunset drinks, dogs welcome</p>
-        <p class="host-card__meta">Community · off-lead</p>
-      </div>
+  <!-- 1 — Hero: the home page's, with a host's promise and one button. -->
+  <section id="top" class="hero hero--v3 on-dark" data-section="host_hero">
+    <video class="hero__media" src="assets/videos/grey-dog.mp4?v=2"
+           autoplay muted loop playsinline preload="auto"
+           aria-label="Grey dog moving in warm daylight"></video>
+    <div class="hero-scrim"></div>
+    <div class="hero-content hero-content--v3">
+      <h1 class="hero-title">Get paid to do what you love</h1>
+      <p class="hero-sub">Create unique dog events and reach the dog parents who are the right fit.</p>
+      <a class="btn-solid host-cta" href="mailto:maria@etho.pet?subject=Hosting%20on%20Etho" data-partner-open="host-hero">Become a host</a>
     </div>
   </section>
 
-  <!-- 2 — What you get: three short points, no more. -->
-  <section class="host-points" data-section="host_points">
-    <h2 class="host-points__title">Everything you need to host, all in one place</h2>
-    <ul class="host-points__list">
-      <li><h3>Get discovered</h3><p>Etho shows your event to dog parents whose dogs suit it: calm and quiet for the shy, lively for the social.</p></li>
-      <li><h3>Create in minutes</h3><p>Set up an event, sell tickets and manage bookings from your Etho account. Publishing is free; attendees pay a low fee only on paid tickets.</p></li>
-      <li><h3>Know who’s coming</h3><p>See each guest’s dog, so you can give your community more of what they love.</p></li>
-    </ul>
+  <!-- 2 — The pitch: one paragraph that darkens word by word (home.js). -->
+  <section class="story" data-section="host_story">
+    <p class="story__copy" data-scroll-words>Host an experience. Whether you’re hosting a large brewery social, a breed meetup, a creative workshop or an intimate wellness experience, Etho is designed to support dog-friendly events of all kinds. We put your event in front of dog parents whose dogs are the right fit, so you’re not just selling tickets, you’re filling the room with the right crowd.</p>
   </section>
 
-  <!-- 3 — Close -->
-  <section class="host-close" data-section="host_close">
-    <h2>Hosting is your next move</h2>
-    <p>Bring dog people together, online or off.</p>
-    <a class="btn-solid" href="mailto:maria@etho.pet?subject=Hosting%20on%20Etho" data-partner-open="host-footer">Join for free</a>
-    <div class="host-close__foot">
-      <span>© Etho Pty Ltd</span>
-      <nav aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:maria@etho.pet">Get in touch</a></nav>
-    </div>
+  <!-- 3 — The offer -->
+  <section class="host-offer" data-section="host_offer">
+    <p class="host-offer__eyebrow">Founding hosts</p>
+    <h2 class="host-offer__title">$0 platform fees for the first year</h2>
+    <p class="host-offer__sub">Keep 100% of your ticket revenue, excluding standard Stripe payment processing fees.</p>
+    <a class="btn-solid host-cta host-cta--ink" href="mailto:maria@etho.pet?subject=Hosting%20on%20Etho" data-partner-open="host-footer">Become a founding host</a>
   </section>
+
+  <footer class="foot" data-section="footer">
+    <div class="foot__brand">
+      <img class="foot__logo" src="assets/images/etho%20logo%20dark.png" alt="Etho"
+           width="276" height="76" loading="lazy" decoding="async">
+      <p class="foot__tagline">Better care makes better days.</p>
+    </div>
+    <nav class="foot__links" aria-label="Footer">
+      <a href="/">For dog parents</a>
+      <a href="mailto:maria@etho.pet">Get in touch</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <button type="button" class="consent-link" data-consent-settings>Cookie settings</button>
+    </nav>
+  </footer>
 </div>
 
 <!-- The host form: partners.html's dialog (partner-form.js), cut to name,
@@ -162,6 +150,7 @@
 <script src="js/main.js?v=20261103"></script>
 <script src="js/meta-pixel.js?v=20261026b"></script>
 <script src="js/landing.js?v=20261125a"></script>
+<script src="js/home.js?v=20261030h"></script>
 <script src="js/partner-form.js?v=20261125a"></script>
 </body>
 </html>
