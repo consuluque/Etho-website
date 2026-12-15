@@ -1,6 +1,6 @@
 # Etho — Marketing Site
 
-Marketing site for Etho (the app is live at app.etho.pet; the homepage now links into it, and the waitlist form has been removed from the pages — api/waitlist.js is kept but unused). Plain static HTML/CSS/JS with no build
+Pre-launch marketing site for Etho. Plain static HTML/CSS/JS with no build
 step, plus one Vercel serverless function that puts waitlist signups into
 Loops (see "Waitlist" below).
 
