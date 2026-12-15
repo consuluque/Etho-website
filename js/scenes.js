@@ -412,7 +412,6 @@ window.EthoScenes = (() => {
     trip: {
       loopAt: 21500,
       script({ at, on, off, target, glide, tap, count, root }) {
-        const saved = root.querySelector('[data-scene-count]');
         // The lock screen holds a moment before the notification lands.
         at(1100, () => on('notif'));
         at(2300, () => { on('cursor'); glide(target('notif'), 800, 0.55, 0.55); });
@@ -431,15 +430,12 @@ window.EthoScenes = (() => {
         at(12800, () => glide(target('book'), 700, 0.5, 0.55));
         at(13650, () => tap(target('book'), () => on('booked')));
         at(14300, () => off('cursor'));
-        // Then the success screen slides up with confetti, and the total
-        // counts up: $140 off the stay and the free pupcake ($12).
+        // Then the success screen slides up with confetti.
         at(14500, () => on('success'));
-        at(15600, () => count(saved, 152, 900));
         at(20500, () => on('out'));
       },
-      finalState({ on, root }) {
+      finalState({ on }) {
         on('notif', 'open', 'app', 'list', 'sheet', 'cake', 'pumpkin', 'caked', 'dinner', 'booked', 'success');
-        root.querySelector('[data-scene-count]').textContent = '$152';
       },
     },
   };

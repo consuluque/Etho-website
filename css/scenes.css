@@ -1411,3 +1411,7 @@
   transform: none;
   transition: none;
 }
+
+/* Once the booking is made the sheet is covered by the next screen, so
+   its tag goes with it instead of floating over the confirmation. */
+.scene .sx-hero .sx-soon { z-index: 1; }
