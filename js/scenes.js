@@ -238,23 +238,41 @@ window.EthoScenes = (() => {
 
   // Chapter 1 — events, for Roger, an older greyhound who is shy.
   // "Picked for Roger" is on screen from the first frame (later rounds
-  // rise over the sound bath's photo). Three real events, each named
-  // by the Events page's own category. The cursor opens the sound bath,
-  // reserves a spot, and "You’re in" holds before the app drops away.
+  // rise over the sound bath's photo). The cursor shows the way around:
+  // All to Events through the section control, on to Stays, back to
+  // Events, then swipes along the calm and relaxing row and back, opens
+  // the sound bath and reserves a spot. "You're in" holds before the app
+  // drops away.
   const scripts = {
     events: {
-      loopAt: 11200,
+      loopAt: 20800,
       script(t) {
-        const { at, on, now, target, glide, tap } = t;
+        const { at, on, off, now, target, glide, press, tap, drag, scrollTo, em, root } = t;
+        const rail = root.querySelector('[data-scroll="events"]');
         if (t.first) now('app'); else at(0, () => on('app'));
-        at(2000, () => { on('cursor'); glide(target('soundbath'), 850, 0.5, 0.4); });
-        at(3000, () => tap(target('soundbath'), () => on('sheet')));
-        at(4300, () => glide(target('buy'), 750, 0.5, 0.55));
-        at(5300, () => tap(target('buy'), () => on('done')));
-        at(5900, () => t.off('cursor'));
-        at(9500, () => on('out'));
+        // All -> Events -> Stays -> back to Events, by the capsule.
+        at(1700, () => { on('cursor'); glide(target('nav-events'), 800, 0.5, 0.5); });
+        at(2650, () => tap(target('nav-events'), () => on('events')));
+        at(4000, () => glide(target('nav-stays'), 750, 0.5, 0.5));
+        at(4950, () => tap(target('nav-stays'), () => on('list', 'stays')));
+        at(6500, () => glide(target('nav-back'), 800, 0.5, 0.5));
+        at(7450, () => tap(target('nav-back'), () => off('stays')));
+        // Along the row of events and back to the sound bath.
+        at(8500, () => glide(target('railbox'), 700, 0.75, 0.4));
+        at(9300, () => press(true));
+        at(9400, () => drag(rail, -em(8), 650));
+        at(10100, () => press(false));
+        at(10800, () => press(true));
+        at(10900, () => { scrollTo(rail, 0, 700, 'cubic-bezier(0.65, 0, 0.35, 1)'); glide(target('railbox'), 700, 0.45, 0.4); });
+        at(11600, () => press(false));
+        at(12100, () => glide(target('soundbath'), 650, 0.5, 0.4));
+        at(12950, () => tap(target('soundbath'), () => on('sheet')));
+        at(14250, () => glide(target('buy'), 750, 0.5, 0.55));
+        at(15250, () => tap(target('buy'), () => on('done')));
+        at(15850, () => off('cursor'));
+        at(19400, () => on('out'));
       },
-      finalState({ on }) { on('app', 'sheet', 'done'); },
+      finalState({ on }) { on('app', 'events', 'list', 'sheet', 'done'); },
     },
 
     // Chapter 3 — wellness, grooming for Hector. A notification drops in

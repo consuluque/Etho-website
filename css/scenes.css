@@ -1271,3 +1271,87 @@
 .scene--events.s-done .scene__page--service { transform: translateX(-30%); opacity: 0; }
 .sx-line--when { margin-top: 0.15em !important; color: var(--sx-text2); }
 .scene--events .sx-card .sx-line { margin-top: 0.1em; }
+
+/* -- Events: finding the way around ---------------------------------
+
+   The scene opens on All and moves through the app's own section
+   control, the dark glass capsule at the foot of the screen with its
+   neighbours peeking either side. A tap on a neighbour slides to that
+   section (s-events, s-stays; taking s-stays away goes back to Events).
+   Each section is a sub-page that slides over the one before, as the
+   app's pages do. */
+.sx-home,
+.sx-subpage {
+  position: absolute;
+  inset: 0;
+  padding: 0 0 0 1.5em;
+  transition: transform 650ms var(--ease-out), opacity 450ms var(--ease-out);
+}
+.sx-subpage {
+  background: linear-gradient(180deg, var(--sx-top) 0%, var(--sx-mid) 23.5%, var(--sx-bottom) 100%);
+  border-radius: calc(var(--phone-h) * 0.063) calc(var(--phone-h) * 0.063) 0 0;
+  transform: translateX(100%);
+}
+.s-events .sx-home { transform: translateX(-30%); opacity: 0; }
+.s-events .sx-subpage--events { transform: none; }
+.s-stays .sx-subpage--events { transform: translateX(-30%); opacity: 0; }
+.s-stays .sx-subpage--stays { transform: none; }
+.sx-heading--first { margin-top: 2.2em !important; }
+.sx-railbox { overflow: visible; }
+.scene--events .sx-tcards { top: 6.4em; }
+/* Stays is not in the app at launch: its page is tagged, and only it. */
+.scene--events.s-app .sx-soon { opacity: 0; }
+.scene--events.s-app.s-stays .sx-soon { opacity: 1; }
+.scene--events.s-out .sx-soon { opacity: 0; }
+
+.sx-navcap {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  bottom: 1.5em;
+  height: 3.2em;
+}
+.sx-navcap__v {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  opacity: 0;
+  transition: opacity 300ms var(--ease-out);
+}
+.sx-navcap__v--all { opacity: 1; }
+.s-events .sx-navcap__v--all { opacity: 0; }
+.s-events .sx-navcap__v--events { opacity: 1; }
+.s-stays .sx-navcap__v--events { opacity: 0; }
+.s-stays .sx-navcap__v--stays { opacity: 1; }
+.sx-navcap__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  height: 3em;
+  padding: 0 1.3em 0 1.1em;
+  border-radius: 2em;
+  background: linear-gradient(180deg, rgba(40, 40, 40, 0.9), rgba(40, 40, 40, 0.78));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 0.3em 1.2em rgba(0, 0, 0, 0.2);
+  color: #FFFFFF;
+  font-size: 0.95em;
+  font-weight: 700;
+}
+.sx-navcap__pill svg { width: 1.45em; height: 1.45em; fill: currentColor; }
+.sx-navcap__peek {
+  display: grid;
+  place-items: center;
+  width: 2.5em;
+  height: 2.5em;
+  border-radius: 50%;
+  color: #464646;
+  opacity: 0.55;
+  transition: transform 160ms var(--ease-out);
+}
+.sx-navcap__peek svg { width: 1.4em; height: 1.4em; fill: currentColor; }
+.sx-navcap__peek.is-pressed { transform: scale(0.9); }
