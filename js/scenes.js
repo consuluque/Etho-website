@@ -240,7 +240,7 @@ window.EthoScenes = (() => {
   // "Picked for Roger" is on screen from the first frame (later rounds
   // rise over the sound bath's photo). Three real events, each named
   // by the Events page's own category. The cursor opens the sound bath,
-  // buys a ticket, and "You're in" holds before the app drops away.
+  // reserves a spot, and "You’re in" holds before the app drops away.
   const scripts = {
     events: {
       loopAt: 11200,
