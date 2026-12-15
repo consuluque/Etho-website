@@ -245,32 +245,32 @@ window.EthoScenes = (() => {
   // drops away.
   const scripts = {
     events: {
-      loopAt: 20800,
+      loopAt: 15900,
       script(t) {
         const { at, on, off, now, target, glide, press, tap, drag, scrollTo, em, root } = t;
         const rail = root.querySelector('[data-scroll="events"]');
         if (t.first) now('app'); else at(0, () => on('app'));
         // All -> Events -> Stays -> back to Events, by the capsule.
-        at(1700, () => { on('cursor'); glide(target('nav-events'), 800, 0.5, 0.5); });
-        at(2650, () => tap(target('nav-events'), () => on('events')));
-        at(4000, () => glide(target('nav-stays'), 750, 0.5, 0.5));
-        at(4950, () => tap(target('nav-stays'), () => on('list', 'stays')));
-        at(6500, () => glide(target('nav-back'), 800, 0.5, 0.5));
-        at(7450, () => tap(target('nav-back'), () => off('stays')));
+        at(1200, () => { on('cursor'); glide(target('nav-events'), 600, 0.5, 0.5); });
+        at(1900, () => tap(target('nav-events'), () => on('events')));
+        at(2900, () => glide(target('nav-stays'), 600, 0.5, 0.5));
+        at(3550, () => tap(target('nav-stays'), () => on('list', 'stays')));
+        at(4700, () => glide(target('nav-back'), 650, 0.5, 0.5));
+        at(5400, () => tap(target('nav-back'), () => off('stays')));
         // Along the row of events and back to the sound bath.
-        at(8500, () => glide(target('railbox'), 700, 0.75, 0.4));
-        at(9300, () => press(true));
-        at(9400, () => drag(rail, -em(8), 650));
-        at(10100, () => press(false));
-        at(10800, () => press(true));
-        at(10900, () => { scrollTo(rail, 0, 700, 'cubic-bezier(0.65, 0, 0.35, 1)'); glide(target('railbox'), 700, 0.45, 0.4); });
-        at(11600, () => press(false));
-        at(12100, () => glide(target('soundbath'), 650, 0.5, 0.4));
-        at(12950, () => tap(target('soundbath'), () => on('sheet')));
-        at(14250, () => glide(target('buy'), 750, 0.5, 0.55));
-        at(15250, () => tap(target('buy'), () => on('done')));
-        at(15850, () => off('cursor'));
-        at(19400, () => on('out'));
+        at(6250, () => glide(target('railbox'), 550, 0.75, 0.4));
+        at(6850, () => press(true));
+        at(6950, () => drag(rail, -em(8), 480));
+        at(7450, () => press(false));
+        at(7800, () => press(true));
+        at(7900, () => { scrollTo(rail, 0, 520, 'cubic-bezier(0.65, 0, 0.35, 1)'); glide(target('railbox'), 520, 0.45, 0.4); });
+        at(8450, () => press(false));
+        at(8750, () => glide(target('soundbath'), 500, 0.5, 0.4));
+        at(9400, () => tap(target('soundbath'), () => on('sheet')));
+        at(10350, () => glide(target('buy'), 550, 0.5, 0.55));
+        at(11100, () => tap(target('buy'), () => on('done')));
+        at(11600, () => off('cursor'));
+        at(14400, () => on('out'));
       },
       finalState({ on }) { on('app', 'events', 'list', 'sheet', 'done'); },
     },
