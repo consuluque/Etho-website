@@ -346,8 +346,8 @@
    crop clipped its right edge. The window is moved so the line has
    the same clearance on both sides. The still takes the same crop, so
    nothing shifts when the film comes in over it. */
-[data-showcase-slide="3"] .showcase__still,
-[data-showcase-slide="3"] .showcase__film { object-position: 77.5% 50%; }
+[data-showcase-slide="1"] .showcase__still,
+[data-showcase-slide="1"] .showcase__film { object-position: 77.5% 50%; }
 .showcase__film.is-playing { opacity: 1; }
 
 /* Stacked for a phone: title, phone, copy, all centred, under the

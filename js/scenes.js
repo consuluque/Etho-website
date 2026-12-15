@@ -236,55 +236,77 @@ window.EthoScenes = (() => {
     };
   }
 
-  // Chapter 1 — grooming, for Hector. The scene opens the chapter:
-  // "Picked for Hector" is on screen from the first frame (later rounds
-  // rise over the film's last frame). The cursor swipes the row and
-  // lets go; it flies past more picks than can be read and settles with
-  // the wash & dry, at 20% off, first in view. The cursor opens it,
-  // books it for Saturday, ticks a $20 post-groom photo (the total
-  // counts up) and a free dental check, and confirms. "Booked" and the
-  // saving hold, then everything drops away and the Samoyed shakes off
-  // his bath.
+  // Chapter 1 — events, for Roger, an older greyhound who is shy.
+  // "Picked for Roger" is on screen from the first frame (later rounds
+  // rise over the sound bath's photo). Three real events, each named
+  // by the Events page's own category. The cursor opens the sound bath,
+  // buys a ticket, and "You're in" holds before the app drops away.
   const scripts = {
+    events: {
+      loopAt: 11200,
+      script(t) {
+        const { at, on, now, target, glide, tap } = t;
+        if (t.first) now('app'); else at(0, () => on('app'));
+        at(2000, () => { on('cursor'); glide(target('soundbath'), 850, 0.5, 0.4); });
+        at(3000, () => tap(target('soundbath'), () => on('sheet')));
+        at(4300, () => glide(target('buy'), 750, 0.5, 0.55));
+        at(5300, () => tap(target('buy'), () => on('done')));
+        at(5900, () => t.off('cursor'));
+        at(9500, () => on('out'));
+      },
+      finalState({ on }) { on('app', 'sheet', 'done'); },
+    },
+
+    // Chapter 3 — wellness, grooming for Hector. A notification drops in
+    // over the Samoyed: "Time for Hector's next groom". The cursor taps
+    // it and Etho opens on Hector's picks. The cursor swipes the row and
+    // lets go; it flies past more picks than can be read and settles
+    // with the wash & dry first in view. The cursor opens it, books it
+    // for Saturday, ticks a $20 post-groom photo (the total counts up)
+    // and a free dental check, and confirms. "Booked" holds, then
+    // everything drops away and the Samoyed shakes off his bath.
     groom: {
       // No fixed length: the round ends 6s after the Samoyed starts.
       loopAt: null,
       script(t) {
-        const { at, on, off, now, target, glide, press, tap, drag, scrollTo, em, count, roll, whenReady, again, root } = t;
+        const { at, on, off, target, glide, press, tap, drag, scrollTo, em, count, roll, whenReady, again, root } = t;
         // The row draws its cards in while in flight (s-fling) and the
-        // picked card's offer hops once it lands (s-pick).
+        // picked card hops once it lands (s-pick).
         const total = root.querySelector('[data-scene-count]');
         const rail = root.querySelector('[data-scroll="picked"]');
         const wash = target('wash');
-        if (t.first) now('app'); else at(0, () => on('app'));
-        at(1700, () => { on('cursor'); glide(rail.children[0], 750, 0.75, 0.4); });
-        at(2550, () => press(true));
-        at(2700, () => { on('fling'); drag(rail, -em(5), 320); });
+        // The notification holds a moment, then is tapped.
+        at(900, () => on('notif'));
+        at(2100, () => { on('cursor'); glide(target('notif'), 800, 0.55, 0.55); });
+        at(3050, () => tap(target('notif'), () => on('open', 'app')));
+        at(4700, () => glide(rail.children[0], 750, 0.75, 0.4));
+        at(5550, () => press(true));
+        at(5700, () => { on('fling'); drag(rail, -em(5), 320); });
         // Let go: the fling carries the row on and eases to a stop with
         // the wash & dry exactly where the first card started.
-        at(3020, () => {
+        at(6020, () => {
           press(false);
           scrollTo(rail, rail.children[0].offsetLeft - wash.offsetLeft, 1600, 'cubic-bezier(0.05, 0.75, 0.15, 1)');
         });
-        at(4050, () => { off('fling'); on('pick'); });
-        at(4800, () => glide(wash, 650, 0.5, 0.42));
-        at(5600, () => tap(wash, () => on('sheet')));
-        at(6650, () => glide(target('book'), 750, 0.5, 0.55));
-        at(7600, () => tap(target('book'), () => on('extras')));
-        at(8500, () => glide(target('photo').querySelector('.sx-check'), 750));
-        at(9400, () => tap(target('photo'), () => { on('photo'); count(total, 116); }));
-        at(10100, () => glide(target('dental').querySelector('.sx-check'), 550));
-        at(10800, () => tap(target('dental'), () => on('dental')));
-        at(11500, () => glide(target('confirm'), 700, 0.5, 0.55));
-        at(12350, () => tap(target('confirm'), () => on('done')));
-        at(12950, () => off('cursor'));
+        at(7050, () => { off('fling'); on('pick'); });
+        at(7800, () => glide(wash, 650, 0.5, 0.42));
+        at(8600, () => tap(wash, () => on('sheet')));
+        at(9650, () => glide(target('book'), 750, 0.5, 0.55));
+        at(10600, () => tap(target('book'), () => on('extras')));
+        at(11500, () => glide(target('photo').querySelector('.sx-check'), 750));
+        at(12400, () => tap(target('photo'), () => { on('photo'); count(total, 140); }));
+        at(13100, () => glide(target('dental').querySelector('.sx-check'), 550));
+        at(13800, () => tap(target('dental'), () => on('dental')));
+        at(14500, () => glide(target('confirm'), 700, 0.5, 0.55));
+        at(15350, () => tap(target('confirm'), () => on('done')));
+        at(15950, () => off('cursor'));
         // Once the Samoyed can play through, everything drops away and
-        // he shakes off his bath; the next round rises over his grin.
-        at(15500, () => whenReady(() => { on('out'); roll(); again(6000); }));
+        // he shakes off his bath; the next round starts on the notification.
+        at(18500, () => whenReady(() => { on('out'); roll(); again(6000); }));
       },
       finalState({ on, root }) {
-        on('app', 'sheet', 'extras', 'photo', 'dental', 'done');
-        root.querySelector('[data-scene-count]').textContent = '$116';
+        on('notif', 'open', 'app', 'sheet', 'extras', 'photo', 'dental', 'done');
+        root.querySelector('[data-scene-count]').textContent = '$140';
       },
     },
 
