@@ -1223,3 +1223,195 @@
   stroke-linejoin: round;
 }
 .s-cursor .scene__cursor { opacity: 1; }
+
+/* -- Coming soon, events and the wellness notification ----------------
+
+   "Coming soon" tags the screens of features that are not in the app at
+   launch (the stays and the pampering). A small frosted pill at the top
+   of the screen, in view whenever the app is up, above sheets. */
+.sx-soon {
+  position: absolute;
+  z-index: 8;
+  top: 0.9em;
+  left: 50%;
+  padding: 0.42em 0.95em;
+  border-radius: 2em;
+  background: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 0.2em 1em rgba(14, 15, 12, 0.16);
+  color: var(--sx-title);
+  font-size: 0.8em;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-50%) translateY(-0.5em);
+  transition: opacity 500ms var(--ease-out), transform 600ms var(--ease-out);
+  pointer-events: none;
+}
+.s-app .sx-soon { opacity: 1; transform: translateX(-50%); transition-delay: 450ms; }
+.s-out .sx-soon { opacity: 0; transition-delay: 0ms; }
+
+/* Wellness opens on a notification over the Samoyed, as the stays do
+   over their photo: a soft scrim, and the notification near the top. */
+.scene--groom::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(14, 15, 12, 0.4) 0%, rgba(14, 15, 12, 0.05) 38%, rgba(14, 15, 12, 0.05) 75%, rgba(14, 15, 12, 0.3) 100%);
+  transition: opacity 500ms var(--ease-out);
+}
+.scene--groom.s-open::before,
+.scene--groom.s-out::before { opacity: 0; }
+.scene--groom .sx-notif { top: 3.4em; }
+
+/* Events: Roger's picks, then the sound bath. The page that opens has no
+   extras step, so the service page leaves for the confirmation itself. */
+.scene--events.s-done .scene__page--service { transform: translateX(-30%); opacity: 0; }
+.sx-line--when { margin-top: 0.15em !important; color: var(--sx-text2); }
+.scene--events .sx-card .sx-line { margin-top: 0.1em; }
+
+/* -- Events: finding the way around ---------------------------------
+
+   The scene opens on All and moves through the app's own section
+   control, the dark glass capsule at the foot of the screen with its
+   neighbours peeking either side. A tap on a neighbour slides to that
+   section (s-events, s-stays; taking s-stays away goes back to Events).
+   Each section is a sub-page that slides over the one before, as the
+   app's pages do. */
+.sx-home,
+.sx-subpage {
+  position: absolute;
+  inset: 0;
+  padding: 0 0 0 1.5em;
+  transition: transform 650ms var(--ease-out), opacity 450ms var(--ease-out);
+}
+.sx-subpage {
+  background: linear-gradient(180deg, var(--sx-top) 0%, var(--sx-mid) 23.5%, var(--sx-bottom) 100%);
+  border-radius: calc(var(--phone-h) * 0.063) calc(var(--phone-h) * 0.063) 0 0;
+  transform: translateX(100%);
+}
+.s-events .sx-home { transform: translateX(-30%); opacity: 0; }
+.s-events .sx-subpage--events { transform: none; }
+.s-stays .sx-subpage--events { transform: translateX(-30%); opacity: 0; }
+.s-stays .sx-subpage--stays { transform: none; }
+.sx-heading--first { margin-top: 2.2em !important; }
+.sx-railbox { overflow: visible; }
+.scene--events .sx-tcards { top: 6.4em; }
+/* Stays is not in the app at launch: its page is tagged, and only it. */
+.scene--events.s-app .sx-soon { opacity: 0; }
+.scene--events.s-app.s-stays .sx-soon { opacity: 1; }
+.scene--events.s-out .sx-soon { opacity: 0; }
+
+.sx-navcap {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  bottom: 1.5em;
+  height: 3.2em;
+}
+.sx-navcap__v {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  opacity: 0;
+  transition: opacity 300ms var(--ease-out);
+}
+.sx-navcap__v--all { opacity: 1; }
+.s-events .sx-navcap__v--all { opacity: 0; }
+.s-events .sx-navcap__v--events { opacity: 1; }
+.s-stays .sx-navcap__v--events { opacity: 0; }
+.s-stays .sx-navcap__v--stays { opacity: 1; }
+.sx-navcap__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  height: 3em;
+  padding: 0 1.3em 0 1.1em;
+  border-radius: 2em;
+  background: linear-gradient(180deg, rgba(40, 40, 40, 0.9), rgba(40, 40, 40, 0.78));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 0.3em 1.2em rgba(0, 0, 0, 0.2);
+  color: #FFFFFF;
+  font-size: 0.95em;
+  font-weight: 700;
+}
+.sx-navcap__pill svg { width: 1.45em; height: 1.45em; fill: currentColor; }
+.sx-navcap__peek {
+  display: grid;
+  place-items: center;
+  width: 2.5em;
+  height: 2.5em;
+  border-radius: 50%;
+  color: #464646;
+  opacity: 0.55;
+  transition: transform 160ms var(--ease-out);
+}
+.sx-navcap__peek svg { width: 1.4em; height: 1.4em; fill: currentColor; }
+.sx-navcap__peek.is-pressed { transform: scale(0.9); }
+
+/* -- Etho's house look for photos --------------------------------------
+   The app grades every photo when it is shown (.house-photo in the app's
+   globals.css): a filter on the picture, a fade and vignette over it, and
+   a grain. The events scene's photos get the same, with the same numbers;
+   faces (the avatar) are left alone, as in the app. */
+.scene--events .sx-photo,
+.scene--events .sx-hero,
+.scene--events .sx-thumb,
+.scene--events .sx-tcard__photo { position: relative; isolation: isolate; }
+.scene--events .sx-photo > img,
+.scene--events .sx-hero > img,
+.scene--events .sx-thumb > img,
+.scene--events .sx-tcard__photo > img,
+[data-showcase-slide="0"] .showcase__still {
+  filter: brightness(1.02) contrast(0.86) saturate(0.92) sepia(0.2) hue-rotate(-5deg);
+}
+.scene--events .sx-photo::after,
+.scene--events .sx-hero::after,
+.scene--events .sx-thumb::after,
+.scene--events .sx-tcard__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 55%, rgba(20, 10, 0, 0.31) 100%),
+    rgba(228, 218, 205, 0.09);
+}
+.scene--events .sx-photo::before,
+.scene--events .sx-hero::before,
+.scene--events .sx-thumb::before,
+.scene--events .sx-tcard__photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.72;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Wellness is the last section: the control is on it from the first frame,
+   with Stays peeking on the left and nothing on the right. */
+.sx-navcap__v--wellness { opacity: 1; }
+
+/* "Coming soon" belongs to the service that was opened, not to the
+   section: it sits on the photo at the top of the sheet. */
+.scene .sx-hero .sx-soon {
+  top: 0.75em;
+  left: 0.75em;
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* Once the booking is made the sheet is covered by the next screen, so
+   its tag goes with it instead of floating over the confirmation. */
+.scene .sx-hero .sx-soon { z-index: 1; }
