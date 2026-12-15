@@ -829,3 +829,11 @@ body.profile-open {
 /* The day and month triggers are buttons but drawn as fields, so they
    take the field's focus ring, not the button outline on top of it. */
 .profile .profile__select:focus-visible { outline: none; }
+
+/* Launch call to action: replaces the waitlist form. A pill button into
+   the web app, with a quieter "Log in" link beside it. */
+.launch-cta { display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; }
+.launch-cta__primary { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 32px; border-radius: 999px; background: #FFFFFF; color: var(--ink); text-decoration: none; font-weight: 600; box-shadow: 0 14px 40px rgba(50, 48, 49, 0.14); }
+.launch-cta__secondary { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.hero-content--v3 .launch-cta__secondary { color: #FFFFFF; }
+.sticky-cta--form .launch-cta__secondary { color: var(--ink); }

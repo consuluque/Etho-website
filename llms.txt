@@ -2,15 +2,15 @@
 
 > Etho (etho.pet) is a pet services marketplace being built in Sydney, Australia, by Etho Pty Ltd. It helps dog owners discover personalised care, services, experiences and exclusive benefits for their dog, and helps pet service providers attract new customers, fill unused capacity and become discoverable and bookable by AI agents.
 
-Etho is pre-launch. What exists today, and what is still being built:
+Etho is live as a web app at https://app.etho.pet. What exists today, and what is still being built:
 
-- Available now: a waitlist for dog owners at https://etho.pet, and a founding partner program for pet service providers at https://etho.pet/partners.
-- Being built: the Etho app for dog owners, with recommendations personalised to each dog (for example grooming, training, daycare, wellness and dog-friendly stays and experiences) and member-only benefits from partner businesses.
+- Available now: the Etho web app for dog owners at https://app.etho.pet, and a founding partner program for pet service providers at https://etho.pet/partners.
+- Available now and growing: recommendations personalised to each dog (for example grooming, training, daycare, wellness and dog-friendly stays and experiences) and member-only benefits from partner businesses.
 - Being built: booking and payment integrations for partners, and making partners' services, availability and offers accessible to AI agents (agentic commerce), so customers using AI assistants can discover and book them.
 
 ## For dog owners
 
-- [Etho home page](https://etho.pet/): what Etho is for dog owners, and the waitlist.
+- [Etho home page](https://etho.pet/): what Etho is for dog owners, with links into the app.
 
 ## For pet service providers
 
