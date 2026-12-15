@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Etho — Give them more of the good life</title>
-<meta name="description" content="Personalised wellbeing for your dog. Discover grooming, training, daycare and dog-friendly experiences picked for your dog, with exclusive benefits. Join the Etho waitlist.">
+<title>Etho | Dog-Friendly Events, Experiences &amp; Stays</title>
+<meta name="description" content="Discover dog-friendly events, shared experiences and beautiful places to stay with your dog. New places. New faces. More dog days.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://etho.pet/">
 <meta name="theme-color" content="#323031">
@@ -12,15 +12,15 @@
 <meta property="og:site_name" content="Etho">
 <meta property="og:locale" content="en_AU">
 <meta property="og:url" content="https://etho.pet/">
-<meta property="og:title" content="Etho — Give them more of the good life">
-<meta property="og:description" content="Personalised wellbeing for your dog. Discover care, experiences and exclusive benefits picked for your dog.">
+<meta property="og:title" content="Etho — More life together.">
+<meta property="og:description" content="Discover more to do with your dog. From social events and unique experiences to beautiful weekend escapes.">
 <meta property="og:image" content="https://etho.pet/assets/images/og-home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Etho wordmark over a grey dog in warm daylight">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Etho — Give them more of the good life">
-<meta name="twitter:description" content="Personalised wellbeing for your dog. Discover care, experiences and exclusive benefits picked for your dog.">
+<meta name="twitter:title" content="Etho — More life together.">
+<meta name="twitter:description" content="Discover more to do with your dog. From social events and unique experiences to beautiful weekend escapes.">
 <meta name="twitter:image" content="https://etho.pet/assets/images/og-home.jpg">
 <!-- Structured data: who Etho is, for search engines and AI assistants.
      Keep it to what the site says; no ratings, prices or street address. -->
@@ -41,7 +41,7 @@
         "height": 76
       },
       "email": "maria@etho.pet",
-      "description": "Etho is a pet services marketplace being built in Sydney, Australia. It helps dog owners discover personalised care, services, experiences and exclusive benefits, and helps pet service providers such as groomers, dog daycares, trainers and wellness therapists attract customers, fill unused capacity and become discoverable and bookable by AI agents.",
+      "description": "Etho helps dog owners discover dog-friendly events, shared experiences and beautiful places to stay with their dog, picked for the kind of dog they have. It also helps hosts and venues in Sydney, Australia share their events and experiences with dog owners.",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Sydney",
@@ -71,6 +71,8 @@
       "@id": "https://etho.pet/#website",
       "url": "https://etho.pet/",
       "name": "Etho",
+      "alternateName": "Etho | Dog-Friendly Events, Experiences & Stays",
+      "description": "Dog-friendly events, shared experiences and places to stay, picked for your dog. New places. New faces. More dog days.",
       "inLanguage": "en-AU",
       "publisher": { "@id": "https://etho.pet/#organization" }
     },
@@ -78,7 +80,8 @@
       "@type": "WebPage",
       "@id": "https://etho.pet/#webpage",
       "url": "https://etho.pet/",
-      "name": "Etho — Give them more of the good life",
+      "name": "Etho | Dog-Friendly Events, Experiences & Stays",
+      "description": "Discover dog-friendly events, shared experiences and beautiful places to stay with your dog. New places. New faces. More dog days.",
       "isPartOf": { "@id": "https://etho.pet/#website" },
       "about": { "@id": "https://etho.pet/#organization" },
       "primaryImageOfPage": "https://etho.pet/assets/images/og-home.jpg",
@@ -116,20 +119,33 @@
   <section id="top" class="hero hero--v3 on-dark" data-section="hero">
     <video class="hero__media" src="assets/videos/grey-dog.mp4?v=2"
            autoplay muted loop playsinline preload="auto"
-           aria-label="Grey dog moving in warm daylight"></video>
+           aria-label="A grey dog relaxing in warm daylight"></video>
     <div class="hero-scrim"></div>
 
     <div class="hero-content hero-content--v3">
       <h1 class="hero-title">Give them more of the good life</h1>
       <p class="hero-sub">New places. New faces. More dog days.</p>
 
-      <!-- Etho is live: the waitlist form is replaced by links into the
-           web app. Existing waitlist emails are matched to accounts
-           automatically once the email is confirmed. -->
+      <!-- Waitlist form until launch day; then it becomes a "Get started"
+           link into the web app. -->
       <div id="early-access" class="access-slot">
-        <div class="launch-cta">
-          <a class="btn-solid launch-cta__primary" href="https://app.etho.pet/login" data-cta="hero_get_started">Get started</a>
-        </div>
+        <form class="waitlist-form access-form" data-form-name="hero"
+              action="/api/waitlist" method="POST">
+          <input type="hidden" name="form" value="hero">
+          <label class="u-visually-hidden" for="access-email">Email address</label>
+          <input id="access-email" type="email" name="email" class="waitlist-input"
+                 placeholder="you@email.com" autocomplete="email" required>
+          <!-- Off-screen and ignored by assistive tech; bots fill it,
+               people never see it, and the function drops anything with
+               a value here. -->
+          <div class="hp" aria-hidden="true">
+            <label for="access-hp-field">Leave this field empty</label>
+            <input id="access-hp-field" type="text" name="hp_field" tabindex="-1" autocomplete="off" aria-hidden="true">
+          </div>
+          <button type="submit" class="btn-solid waitlist-submit">Join waitlist</button>
+        </form>
+        <p class="waitlist-status" data-form-status aria-live="polite"></p>
+        <noscript><p class="waitlist-status">Please turn on JavaScript to join the waitlist.</p></noscript>
       </div>
     </div>
   </section>
@@ -138,6 +154,7 @@
   <!-- One paragraph. home.js wraps each word so it can darken them in
        turn as the reader scrolls, like the line being typed out. -->
   <section class="story" id="story" data-section="story">
+    <h2 class="u-visually-hidden">Dog-friendly events, experiences and stays picked for your dog</h2>
     <p class="story__copy" data-scroll-words>Every dog is different. From social butterflies to quiet companions, Etho gets to know yours, helping you discover places, experiences and little adventures that feel right for both of you. More of what makes their tail wag, more of what makes your days better.</p>
   </section>
 
@@ -162,7 +179,7 @@
         <div class="showcase__screen">
           <div class="showcase__slide is-active" data-showcase-slide="0" data-showcase-chapter="0">
             <img class="showcase__still" src="assets/images/scenes/event-sound-bath.webp"
-                 alt="" width="1080" height="1350" loading="eager" decoding="async">
+                 alt="Dogs and their owners relaxing together on floor cushions at a sound bath event" width="1080" height="1350" loading="eager" decoding="async">
             <!-- Chapter 1 (events): Roger, an older greyhound and a shy
                  one. "Picked for Roger" is on screen from the first frame,
                  real events named by the Events page's own categories
@@ -320,7 +337,7 @@
           </div>
           <div class="showcase__slide" data-showcase-slide="1" data-showcase-chapter="1">
             <img class="showcase__still" src="assets/images/Web_Image_3.webp"
-                 alt="" width="941" height="1672" loading="lazy" decoding="async">
+                 alt="A long-haired dog lounging in a leather armchair in a calm, stylish stay" width="941" height="1672" loading="lazy" decoding="async">
             <!-- Chapter 3: a weekend away for Bobbi's birthday. A
                  notification drops in over the lock screen; tapping it
                  opens Etho on three dog-friendly stays. The cursor opens
@@ -398,7 +415,7 @@
           </div>
           <div class="showcase__slide" data-showcase-slide="2" data-showcase-chapter="2">
             <img class="showcase__still" src="assets/images/scenes/samoyed-still.webp"
-                 alt="" width="720" height="1280" loading="eager" decoding="async">
+                 alt="A fluffy white Samoyed looking fresh and relaxed" width="720" height="1280" loading="eager" decoding="async">
             <video class="showcase__film" src="assets/videos/samoyed-shaking.mp4?v=2"
                    muted playsinline data-outro preload="none" aria-hidden="true" tabindex="-1"></video>
             <!-- Chapter 3 (wellness): a notification drops in over the Samoyed,
@@ -568,7 +585,7 @@
       <p class="foot__tagline">Better care makes better days.</p>
     </div>
     <nav class="foot__links" aria-label="Footer">
-      <a href="https://app.etho.pet/login">Get started</a>
+      <a href="mailto:maria@etho.pet">Get in touch</a>
       <a href="/host">Host an event</a>
       <a href="https://www.linkedin.com/company/etho.pet/" target="_blank" rel="noopener">Linkedin</a>
       <a href="https://www.instagram.com/etho.pet" target="_blank" rel="noopener">Instagram</a>
@@ -585,9 +602,19 @@
      form as the hero's, named so the analytics can tell the two apart. -->
 <div class="sticky-cta sticky-cta--form" data-sticky-cta>
   <div class="access-slot sticky-cta__slot">
-    <div class="launch-cta">
-      <a class="btn-solid launch-cta__primary" href="https://app.etho.pet/login" data-cta="sticky_get_started">Get started</a>
-    </div>
+    <form class="waitlist-form access-form" data-form-name="sticky"
+          action="/api/waitlist" method="POST">
+      <input type="hidden" name="form" value="sticky">
+      <label class="u-visually-hidden" for="sticky-email">Email address</label>
+      <input id="sticky-email" type="email" name="email" class="waitlist-input"
+             placeholder="you@email.com" autocomplete="email" required>
+      <div class="hp" aria-hidden="true">
+        <label for="sticky-hp-field">Leave this field empty</label>
+        <input id="sticky-hp-field" type="text" name="hp_field" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </div>
+      <button type="submit" class="btn-solid waitlist-submit">Join waitlist</button>
+    </form>
+    <p class="waitlist-status" data-form-status aria-live="polite"></p>
   </div>
 </div>
 
