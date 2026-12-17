@@ -126,26 +126,13 @@
       <h1 class="hero-title">Give them more of the good life</h1>
       <p class="hero-sub">New places. New faces. More dog days.</p>
 
-      <!-- Waitlist form until launch day; then it becomes a "Get started"
-           link into the web app. -->
+      <!-- Etho is live: the waitlist form is replaced by a link into the
+           web app. Existing waitlist emails are matched to accounts
+           automatically once the email is confirmed. -->
       <div id="early-access" class="access-slot">
-        <form class="waitlist-form access-form" data-form-name="hero"
-              action="/api/waitlist" method="POST">
-          <input type="hidden" name="form" value="hero">
-          <label class="u-visually-hidden" for="access-email">Email address</label>
-          <input id="access-email" type="email" name="email" class="waitlist-input"
-                 placeholder="you@email.com" autocomplete="email" required>
-          <!-- Off-screen and ignored by assistive tech; bots fill it,
-               people never see it, and the function drops anything with
-               a value here. -->
-          <div class="hp" aria-hidden="true">
-            <label for="access-hp-field">Leave this field empty</label>
-            <input id="access-hp-field" type="text" name="hp_field" tabindex="-1" autocomplete="off" aria-hidden="true">
-          </div>
-          <button type="submit" class="btn-solid waitlist-submit">Join waitlist</button>
-        </form>
-        <p class="waitlist-status" data-form-status aria-live="polite"></p>
-        <noscript><p class="waitlist-status">Please turn on JavaScript to join the waitlist.</p></noscript>
+        <div class="launch-cta">
+          <a class="btn-solid launch-cta__primary" href="https://app.etho.pet/login" data-cta="hero_get_started">Get started</a>
+        </div>
       </div>
     </div>
   </section>
@@ -585,7 +572,7 @@
       <p class="foot__tagline">Better care makes better days.</p>
     </div>
     <nav class="foot__links" aria-label="Footer">
-      <a href="mailto:maria@etho.pet">Get in touch</a>
+      <a href="https://app.etho.pet/login">Get started</a>
       <a href="/host">Host an event</a>
       <a href="https://www.linkedin.com/company/etho.pet/" target="_blank" rel="noopener">Linkedin</a>
       <a href="https://www.instagram.com/etho.pet" target="_blank" rel="noopener">Instagram</a>
@@ -602,19 +589,9 @@
      form as the hero's, named so the analytics can tell the two apart. -->
 <div class="sticky-cta sticky-cta--form" data-sticky-cta>
   <div class="access-slot sticky-cta__slot">
-    <form class="waitlist-form access-form" data-form-name="sticky"
-          action="/api/waitlist" method="POST">
-      <input type="hidden" name="form" value="sticky">
-      <label class="u-visually-hidden" for="sticky-email">Email address</label>
-      <input id="sticky-email" type="email" name="email" class="waitlist-input"
-             placeholder="you@email.com" autocomplete="email" required>
-      <div class="hp" aria-hidden="true">
-        <label for="sticky-hp-field">Leave this field empty</label>
-        <input id="sticky-hp-field" type="text" name="hp_field" tabindex="-1" autocomplete="off" aria-hidden="true">
-      </div>
-      <button type="submit" class="btn-solid waitlist-submit">Join waitlist</button>
-    </form>
-    <p class="waitlist-status" data-form-status aria-live="polite"></p>
+    <div class="launch-cta">
+      <a class="btn-solid launch-cta__primary" href="https://app.etho.pet/login" data-cta="sticky_get_started">Get started</a>
+    </div>
   </div>
 </div>
 
