@@ -122,7 +122,7 @@
     </a>
     <nav class="ed-top__links" aria-label="Primary">
       <a class="ed-top__link ed-top__link--cat" href="https://app.etho.pet/explore/events" data-cta="nav_events">Events</a>
-      <a class="ed-top__link ed-top__link--cat" href="https://app.etho.pet/explore/travel" data-cta="nav_stays">Travel &amp; Stays</a>
+      <a class="ed-top__link ed-top__link--cat" href="https://app.etho.pet/explore/travel" data-cta="nav_stays">Stays</a>
       <a class="ed-top__link ed-top__link--cat" href="https://app.etho.pet/explore/pampering" data-cta="nav_wellness">Wellness</a>
       <a class="ed-top__link ed-top__link--login" href="https://app.etho.pet/login" data-cta="nav_log_in">Log in</a>
       <a class="ed-btn ed-btn--small ed-top__cta" href="https://app.etho.pet/login" data-cta="nav_get_started">Get started</a>
@@ -153,7 +153,7 @@
       <span class="ed-choice__arrow" aria-hidden="true">→</span>
     </a>
     <a class="ed-choice" href="https://app.etho.pet/explore/travel" data-cta="hero_stays">
-      <span class="ed-choice__text"><span class="ed-kicker">02</span><span class="ed-choice__title">Travel &amp; Stays</span><span class="ed-choice__line">Pet-friendly stays and getaways</span></span>
+      <span class="ed-choice__text"><span class="ed-kicker">02</span><span class="ed-choice__title">Stays</span><span class="ed-choice__line">Pet-friendly stays and getaways</span></span>
       <span class="ed-choice__arrow" aria-hidden="true">→</span>
     </a>
     <a class="ed-choice" href="https://app.etho.pet/explore/pampering" data-cta="hero_wellness">
@@ -172,11 +172,10 @@
   </section>
 
   <!-- 3 — Inside Etho ------------------------------------------------- -->
-  <!-- Words on the left, the app on the right: one phone playing the app's
-       own Home screen (scenes.js; the scene is the one the old pinned
-       showcase opened with). initPeek() in home.js plays it while it is on
-       screen. With no script, or reduced motion, the photo and the last
-       frame carry it. -->
+  <!-- Words on the left, the app on the right: one phone resting on the
+       app's own Home screen (the scene markup from the old showcase, see
+       scenes.css). initPeek() in home.js lifts the app over the photo once
+       the phone is in view. With no script the photo shows instead. -->
   <section class="ed-peek" data-section="inside" aria-labelledby="peek-title">
     <div class="ed-peek__text">
       <p class="ed-kicker">Inside Etho</p>
@@ -376,7 +375,7 @@
       <div class="ed-foot__group">
         <p class="ed-kicker">Etho</p>
         <a href="https://app.etho.pet/explore/events">Events</a>
-        <a href="https://app.etho.pet/explore/travel">Travel &amp; Stays</a>
+        <a href="https://app.etho.pet/explore/travel">Stays</a>
         <a href="https://app.etho.pet/explore/pampering">Wellness</a>
       </div>
       <div class="ed-foot__group">
@@ -550,6 +549,6 @@
 <script src="js/breeds.js?v=20261103"></script>
 <script src="js/profile.js?v=20261129"></script>
 <script src="js/scenes.js?v=20261215i"></script>
-<script src="js/home.js?v=20261221b"></script>
+<script src="js/home.js?v=20261221c"></script>
 </body>
 </html>

@@ -315,18 +315,21 @@ document.querySelectorAll('[data-showcase]').forEach(initShowcase);
 /* ---------------------------------------------------------------
    Inside Etho: the phone
 
-   One phone playing the app's own Home screen. The scene runs only
-   while the phone is on screen, and starts from its first beat each
-   time it comes back (scenes.js; reduced motion holds the last frame).
+   One phone showing the app's own Home screen. It rests on that screen,
+   as drawn in the design: when the phone scrolls into view the app
+   rises over the photo once and stays. (The scene's longer story, with
+   the cursor and the ticket sheet, is for the product showcase; see
+   the showcase-scenes skill.)
    --------------------------------------------------------------- */
 (function initPeek() {
   const phone = document.querySelector('[data-peek]');
-  const el = phone && phone.querySelector('[data-scene]');
-  if (!el || !window.EthoScenes) return;
-  const scene = window.EthoScenes.create(el);
-  if (!('IntersectionObserver' in window)) { scene.play(); return; }
-  new IntersectionObserver(
-    ([entry]) => { if (entry.isIntersecting) scene.play(); else scene.stop(); },
-    { threshold: 0.35 }
-  ).observe(phone);
+  const scene = phone && phone.querySelector('[data-scene]');
+  if (!scene) return;
+  const show = () => scene.classList.add('s-app');
+  if (!('IntersectionObserver' in window)) { show(); return; }
+  new IntersectionObserver(([entry], obs) => {
+    if (!entry.isIntersecting) return;
+    show();
+    obs.disconnect();
+  }, { threshold: 0.35 }).observe(phone);
 })();

@@ -8,8 +8,8 @@ Loops (see "Waitlist" below).
 
 The site root is the landing page, in the app's editorial style: a fixed
 masthead (Get started is always on screen, at every size), a full-bleed hero with three cards that go straight into the app
-(Events, Travel & Stays, Wellness), one paragraph that darkens word by word
-as it is read, "Inside Etho" (words and Get started beside one phone playing the app's own
+(Events, Stays, Wellness), one paragraph that darkens word by word
+as it is read, "Inside Etho" (words and Get started beside one phone showing the app's own
 Home screen),
 the black "Etho for pet businesses" block, and the footer. Everything else is
 kept in the repo but redirected to the root — see "Putting the site back"
