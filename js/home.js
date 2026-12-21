@@ -1,4 +1,4 @@
-/* index.html only. main.js carries the hero video and the fixed wordmark,
+/* index.html only. main.js carries the hero video,
    landing.js the forms and the pinned bar; this is what is left. */
 
 /* ---------------------------------------------------------------
@@ -290,3 +290,24 @@ function initShowcase(root) {
 }
 
 document.querySelectorAll('[data-showcase]').forEach(initShowcase);
+
+/* ---------------------------------------------------------------
+   The masthead
+
+   Fixed at the top and always on screen, so Get started never leaves
+   it. It is white over the hero photograph; once the hero has scrolled
+   away it takes the page's own colours (editorial.css, .is-solid).
+   --------------------------------------------------------------- */
+(function initMasthead() {
+  const bar = document.querySelector('[data-ed-top]');
+  const hero = document.querySelector('.hero');
+  if (!bar) return;
+  if (!hero || !('IntersectionObserver' in window)) {
+    bar.classList.add('is-solid');
+    return;
+  }
+  new IntersectionObserver(
+    ([entry]) => bar.classList.toggle('is-solid', !entry.isIntersecting),
+    { rootMargin: '-72px 0px 0px 0px', threshold: 0 }
+  ).observe(hero);
+})();

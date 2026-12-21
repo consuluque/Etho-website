@@ -7,7 +7,7 @@
 <meta name="description" content="Discover dog-friendly events, shared experiences and beautiful places to stay with your dog. New places. New faces. More dog days.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://etho.pet/">
-<meta name="theme-color" content="#F7F5F0">
+<meta name="theme-color" content="#323031">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Etho">
 <meta property="og:locale" content="en_AU">
@@ -102,7 +102,7 @@
 <link rel="stylesheet" href="css/home.css?v=20261215i">
 <link rel="stylesheet" href="css/scenes.css?v=20261215i">
 <link rel="stylesheet" href="css/consent.css?v=20261207b">
-<link rel="stylesheet" href="css/editorial.css?v=20261221">
+<link rel="stylesheet" href="css/editorial.css?v=20261221b">
 <!-- Flags that scripting is on, before anything paints. The reveal
      animation and the word-by-word paragraph are opt-in on this, so the
      page is readable without it. -->
@@ -111,45 +111,56 @@
 <body>
 <div class="page">
 
-  <!-- Masthead: the wordmark left, two quiet links, one flat black button.
-       A hairline under it, like the app's page headers. -->
-  <header class="ed-top">
+  <!-- Masthead. Fixed, so Get started is always on screen: white over the
+       photograph, solid once the hero has scrolled away (home.js). On a
+       phone the Get started button lives in the pinned bar at the foot
+       instead, where the thumb is. -->
+  <header class="ed-top" data-ed-top>
     <a class="ed-top__mark" href="#top" aria-label="Etho, back to the top">
-      <img src="assets/images/etho%20logo%20dark.png" alt="Etho" width="276" height="76">
+      <img class="ed-top__logo ed-top__logo--light" src="assets/images/etho%20logo%20white.png" alt="Etho" width="276" height="76">
+      <img class="ed-top__logo ed-top__logo--dark" src="assets/images/etho%20logo%20dark.png" alt="" width="276" height="76">
     </a>
     <nav class="ed-top__links" aria-label="Primary">
-      <a class="ed-top__link" href="/host">Host an event</a>
-      <a class="ed-btn ed-btn--small" href="https://app.etho.pet/login" data-cta="nav_get_started">Get started</a>
+      <a class="ed-top__link ed-top__link--cat" href="https://app.etho.pet/explore/events" data-cta="nav_events">Events</a>
+      <a class="ed-top__link ed-top__link--cat" href="https://app.etho.pet/explore/travel" data-cta="nav_stays">Travel &amp; Stays</a>
+      <a class="ed-top__link ed-top__link--cat" href="https://app.etho.pet/explore/pampering" data-cta="nav_wellness">Wellness</a>
+      <a class="ed-top__link ed-top__link--login" href="https://app.etho.pet/login" data-cta="nav_log_in">Log in</a>
+      <a class="ed-btn ed-btn--small ed-top__cta" href="https://app.etho.pet/login" data-cta="nav_get_started">Get started</a>
     </nav>
   </header>
 
   <!-- 1 — Hero ---------------------------------------------------------- -->
-  <!-- Headline on the page, the dog in a frame beneath it. Still carries
-       the .hero class: landing.js watches it to show the pinned button
-       once it has scrolled away. -->
+  <!-- A full-bleed photograph and the headline. Still carries the .hero
+       class: main.js drives the video through it and landing.js watches
+       it. The three cards below it are the front door: each goes straight
+       into that part of the app. The words are the app's own category
+       names and lines (EXPLORE_CATEGORIES in the app). -->
   <section id="top" class="hero ed-hero" data-section="hero">
+    <video class="hero__media" src="assets/videos/grey-dog.mp4?v=2"
+           autoplay muted loop playsinline preload="auto"
+           aria-label="A grey dog relaxing in warm daylight"></video>
+    <div class="hero-scrim"></div>
     <div class="ed-hero__text">
-      <p class="ed-kicker">Events · Experiences · Stays</p>
+      <p class="ed-kicker ed-kicker--onphoto">Dog-friendly Sydney</p>
       <h1 class="ed-hero__title">Give them more of the good life</h1>
-      <div class="ed-hero__foot">
-        <p class="ed-hero__sub">New places. New faces. More dog days.</p>
-        <!-- Etho is live: the waitlist form is replaced by a link into the
-             web app. Existing waitlist emails are matched to accounts
-             automatically once the email is confirmed. -->
-        <div id="early-access" class="access-slot">
-          <div class="launch-cta">
-            <a class="ed-btn launch-cta__primary" href="https://app.etho.pet/login" data-cta="hero_get_started">Get started</a>
-          </div>
-        </div>
-      </div>
+      <p class="ed-hero__sub">New places. New faces. More dog days.</p>
     </div>
-
-    <figure class="ed-hero__frame">
-      <video class="hero__media" src="assets/videos/grey-dog.mp4?v=2"
-             autoplay muted loop playsinline preload="auto"
-             aria-label="A grey dog relaxing in warm daylight"></video>
-    </figure>
   </section>
+
+  <nav class="ed-choices" aria-label="Start here" id="early-access">
+    <a class="ed-choice" href="https://app.etho.pet/explore/events" data-cta="hero_events">
+      <span class="ed-choice__text"><span class="ed-kicker">01</span><span class="ed-choice__title">Events</span><span class="ed-choice__line">Meetups, workshops, days out</span></span>
+      <span class="ed-choice__arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="ed-choice" href="https://app.etho.pet/explore/travel" data-cta="hero_stays">
+      <span class="ed-choice__text"><span class="ed-kicker">02</span><span class="ed-choice__title">Travel &amp; Stays</span><span class="ed-choice__line">Pet-friendly stays and getaways</span></span>
+      <span class="ed-choice__arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="ed-choice" href="https://app.etho.pet/explore/pampering" data-cta="hero_wellness">
+      <span class="ed-choice__text"><span class="ed-kicker">03</span><span class="ed-choice__title">Wellness</span><span class="ed-choice__line">Grooming, wellness, prevention</span></span>
+      <span class="ed-choice__arrow" aria-hidden="true">→</span>
+    </a>
+  </nav>
 
   <!-- 2 — The story ------------------------------------------------------ -->
   <!-- One paragraph. home.js wraps each word so it can darken them in
@@ -160,31 +171,6 @@
     <p class="story__copy" data-scroll-words>Every dog is different. From social butterflies to quiet companions, Etho gets to know yours, helping you discover places, experiences and little adventures that feel right for both of you. More of what makes their tail wag, more of what makes your days better.</p>
   </section>
 
-  <!-- 3 — What's inside ------------------------------------------------ -->
-  <!-- The three chapters of the product story, as editorial cards: a 3:4
-       photo, a small-caps label, a title and a line. The animated phone
-       showcase below stays hidden for now. -->
-  <section class="ed-cards" data-section="inside" aria-label="What Etho is for">
-    <article class="ed-card">
-      <div class="ed-card__photo"><img src="assets/images/scenes/event-sound-bath.webp" alt="Dogs and their owners relaxing together on floor cushions at a sound bath event" width="720" height="900" loading="lazy" decoding="async"></div>
-      <p class="ed-kicker">Events</p>
-      <h3 class="ed-card__title">A good life is made of good days</h3>
-      <p class="ed-card__text">Discover events and shared experiences. Enjoy a richer social life with your dog by your side.</p>
-    </article>
-    <article class="ed-card">
-      <div class="ed-card__photo"><img src="assets/images/Web_Image_3.webp" alt="A long-haired dog lounging in a leather armchair in a calm, stylish stay" width="941" height="1672" loading="lazy" decoding="async"></div>
-      <p class="ed-kicker">Stays</p>
-      <h3 class="ed-card__title">Get away, together</h3>
-      <p class="ed-card__text">More adventures, more celebrations and more unforgettable moments together.</p>
-    </article>
-    <article class="ed-card">
-      <div class="ed-card__photo"><img src="assets/images/scenes/samoyed-still.webp" alt="A fluffy white Samoyed looking fresh and relaxed" width="720" height="1280" loading="lazy" decoding="async"></div>
-      <p class="ed-kicker">Wellness</p>
-      <h3 class="ed-card__title">More reasons to wag</h3>
-      <p class="ed-card__text">From a little pampering to restorative therapies, discover more ways to make your dog feel their best.</p>
-    </article>
-  </section>
-
   <!-- 3 — Product story --------------------------------------------------- -->
   <!-- One phone, three chapters. The stage pins to the top of the screen
        for the length of the section while the trigger blocks after it
@@ -193,8 +179,7 @@
        screen is a still with its film on top, so the still is what shows
        until the film is actually running. The first chapter ships
        active in the markup, so the section reads without a script. -->
-  <!-- TEMPORARILY HIDDEN: remove the `hidden` attribute on the section below to bring it back. -->
-  <section hidden class="showcase" id="showcase" data-section="showcase" data-showcase>
+  <section class="showcase" id="showcase" data-section="showcase" data-showcase>
     <div class="showcase__stage">
 
       <div class="showcase__col showcase__col--title">
@@ -605,6 +590,23 @@
     <div class="showcase__trigger" data-showcase-trigger="2" aria-hidden="true"></div>
   </section>
 
+  <!-- 4 — Etho for pet businesses ------------------------------------- -->
+  <!-- The one black block on the page. Copy is the Partners page's own. -->
+  <section class="ed-host" data-section="host" aria-labelledby="host-title">
+    <div class="ed-host__block">
+      <div class="ed-host__text">
+        <p class="ed-kicker ed-kicker--onblack">Etho for pet businesses</p>
+        <h2 class="ed-host__title" id="host-title">A smarter way to grow your pet business</h2>
+        <p class="ed-host__sub">Etho connects your available appointments with suitable dogs. Fill quiet periods, attract new customers and increase every booking’s value.</p>
+        <div class="ed-host__actions">
+          <a class="ed-btn ed-btn--white" href="/partners" data-cta="host_partner">Partner with Etho</a>
+          <a class="ed-host__link" href="/host" data-cta="host_event">Host an event</a>
+        </div>
+      </div>
+      <div class="ed-host__photo"><img src="assets/images/scenes/groom.webp" alt="A dog being washed in a calm, tiled grooming bath" width="736" height="1104" loading="lazy" decoding="async"></div>
+    </div>
+  </section>
+
   <!-- 4 — Footer ---------------------------------------------------------- -->
   <footer class="foot ed-foot" data-section="footer">
     <div class="ed-foot__brand">
@@ -615,8 +617,9 @@
     <nav class="foot__links ed-foot__links" aria-label="Footer">
       <div class="ed-foot__group">
         <p class="ed-kicker">Etho</p>
-        <a href="https://app.etho.pet/login">Get started</a>
-        <a href="/host">Host an event</a>
+        <a href="https://app.etho.pet/explore/events">Events</a>
+        <a href="https://app.etho.pet/explore/travel">Travel &amp; Stays</a>
+        <a href="https://app.etho.pet/explore/pampering">Wellness</a>
       </div>
       <div class="ed-foot__group">
         <p class="ed-kicker">Follow</p>
@@ -626,6 +629,8 @@
       </div>
       <div class="ed-foot__group">
         <p class="ed-kicker">Important</p>
+        <a href="/partners">For pet businesses</a>
+        <a href="/host">Host an event</a>
         <a href="/privacy">Privacy</a>
         <a href="/terms">Terms</a>
         <button type="button" class="consent-link" data-consent-settings>Cookie settings</button>
@@ -798,6 +803,6 @@
 <script src="js/breeds.js?v=20261103"></script>
 <script src="js/profile.js?v=20261129"></script>
 <script src="js/scenes.js?v=20261215i"></script>
-<script src="js/home.js?v=20261215i"></script>
+<script src="js/home.js?v=20261221"></script>
 </body>
 </html>

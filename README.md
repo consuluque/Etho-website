@@ -6,11 +6,16 @@ Loops (see "Waitlist" below).
 
 ## Structure
 
-The site root is the landing page: a hero with the waitlist form, one
-paragraph that darkens word by word as it is read, a product story told
-through one pinned phone over three chapters, and the footer, with the
-form pinned to the foot of the screen once the hero has scrolled away. Everything else is kept in the repo but redirected to the root —
-see "Putting the site back" below.
+The site root is the landing page, in the app's editorial style: a fixed
+masthead (Get started is always on screen; on phones it is the pinned bar at
+the foot), a full-bleed hero with three cards that go straight into the app
+(Events, Travel & Stays, Wellness), one paragraph that darkens word by word
+as it is read, the phone showing the app's own screens over three chapters,
+the black "Etho for pet businesses" block, and the footer. Everything else is
+kept in the repo but redirected to the root — see "Putting the site back"
+below. The card links point at app.etho.pet for now; when etho.pet becomes the
+app, make them relative (`/explore/events`, `/explore/travel`,
+`/explore/pampering`).
 
 ```
 index.html     — the landing page
@@ -27,6 +32,7 @@ supabase/       — the migrations: waitlist_leads, partner_leads, and the rest
 .vercelignore  — keeps this README and supabase/ out of the deployment
 vercel.json    — the redirects that point the archived pages at /, and
                  the /privacy and /terms rewrites
+css/editorial.css — the editorial look of index.html; loaded last, restyles the rest
 css/home.css   — what is specific to index.html; sits on the two below
 css/styles.css — shared tokens, hero, nav, waitlist glass, legal pages
 css/landing.css — the access form, the pinned bar, the home-v2 sections
