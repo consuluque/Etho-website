@@ -480,15 +480,46 @@ a { color: inherit; text-decoration: none; }
 }
 .story.ed-story { grid-template-columns: 1fr; }
 .ed-peek__cta { margin-top: 32px; }
-.foot.ed-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
-.ed-foot__row { display: flex; flex-wrap: wrap; gap: 0 24px; }
-.ed-foot__row a, .ed-foot__row .consent-link {
-  display: inline-flex; align-items: center; min-height: 44px;
-  font-size: 15px; color: var(--ed-text2);
+.ed-foot__soon { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; font-size: 15px; color: var(--ed-text2); }
+.ed-foot__soon small { font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; }
+.ed-top__link--soon { opacity: 0.6; cursor: default; }
+.ed-top__link--soon:hover { text-decoration: none; opacity: 0.6; }
+
+/* Tabs are buttons; Wellness is not open yet, so it is plain text. */
+button.ed-tab { border: 0; background: none; font-family: inherit; cursor: pointer; }
+button.ed-tab.is-on { background: var(--ed-btn-bg); }
+.ed-tab--soon { cursor: default; color: var(--ed-text2); gap: 8px; }
+.ed-tab__soon { font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; }
+
+/* Cards are drawn like the app's: sharp 3:4 photo in the house grade,
+   glass date tag, white heart, title and one quiet line. Not links. */
+.ed-card { cursor: default; }
+.ed-card__img { position: relative; aspect-ratio: 3 / 4 !important; }
+.house-photo { position: relative; overflow: hidden; isolation: isolate; }
+.house-photo > img { filter: brightness(1.04) contrast(0.95) saturate(0.86) sepia(0.1); }
+.house-photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: rgba(232, 224, 212, 0.07); }
+.house-photo::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0.45; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.ed-foot__row a:hover, .ed-foot__row .consent-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-@media (min-width: 900px) {
-  .foot.ed-foot { flex-direction: row; justify-content: space-between; align-items: center; }
-  .ed-foot__row { justify-content: flex-end; }
+.ed-card__tag {
+  position: absolute; top: 10px; right: 10px; z-index: 2; display: inline-flex; align-items: center; height: 26px; padding: 0 10px;
+  border-radius: 999px; background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  font-size: 12px; font-weight: 600; color: #000;
 }
-.ed-foot__row .consent-link { border: 0; background: none; padding: 0; font-family: inherit; cursor: pointer; }
+.ed-card__heart { position: absolute; right: 10px; bottom: 10px; z-index: 2; width: 22px; height: 22px; color: #fff; fill: currentColor; }
+.ed-card__title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ed-card__line { font-size: 14px; }
+.ed-panel[data-panel="stays"] .ed-card__img { aspect-ratio: 3 / 4 !important; }
+@media (min-width: 760px) {
+  .ed-panel { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
+  .ed-panel[data-panel="stays"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .ed-panel[data-panel="stays"] .ed-card__img { aspect-ratio: 3 / 4 !important; }
+  .ed-card__title { font-size: 17px; }
+}
+@media (max-width: 759px) { .ed-card { width: 168px; } }
+
+/* Smaller type, as asked. */
+.ed-hero__title { font-size: clamp(46px, 7vw, 92px); }
+.ed-peek__title { font-size: clamp(28px, 3.4vw, 44px); max-width: 16ch; }
+.ed-phone { background: transparent; }
