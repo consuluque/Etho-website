@@ -102,7 +102,7 @@
 <link rel="stylesheet" href="css/home.css?v=20261215i">
 <link rel="stylesheet" href="css/scenes.css?v=20261215i">
 <link rel="stylesheet" href="css/consent.css?v=20261207b">
-<link rel="stylesheet" href="css/editorial.css?v=20261221l">
+<link rel="stylesheet" href="css/editorial.css?v=20261221m">
 <!-- Flags that scripting is on, before anything paints. The reveal
      animation and the word-by-word paragraph are opt-in on this, so the
      page is readable without it. -->
@@ -141,30 +141,16 @@
     <div class="ed-hero__text">
       <h1 class="ed-hero__title">Give them more of the good life</h1>
     </div>
+    <!-- The way in: three entries along the foot of the photograph. Events and
+         Stays go straight into the app; Wellness is not open yet, so it is
+         text, not a link. -->
+    <nav class="ed-strip" aria-label="Start here" id="early-access">
+      <a class="ed-strip__item" href="https://app.etho.pet/explore/events" data-cta="hero_events"><span class="ed-strip__num">01</span><span class="ed-strip__label">Events<span class="ed-strip__arrow" aria-hidden="true">→</span></span></a>
+      <a class="ed-strip__item" href="https://app.etho.pet/explore/travel" data-cta="hero_stays"><span class="ed-strip__num">02</span><span class="ed-strip__label">Stays<span class="ed-strip__arrow" aria-hidden="true">→</span></span></a>
+      <span class="ed-strip__item ed-strip__item--soon" aria-disabled="true"><span class="ed-strip__num">03</span><span class="ed-strip__label">Wellness<span class="ed-strip__soon">Soon</span></span></span>
+    </nav>
   </section>
 
-  <!-- The front door: pick Events, Stays or Wellness and see what is on
-       right now. 
-       Events and Stays switch the listings shown; Wellness is not open yet, so it is not a control. The cards are pictures of what the app has, not links. -->
-  <section class="ed-explore" id="early-access" aria-label="Explore Etho" data-explore>
-    <div class="ed-tabs" role="tablist" aria-label="What are you looking for?">
-      <button type="button" class="ed-tab is-on" role="tab" id="tab-events" aria-controls="panel-events" aria-selected="true" data-tab="events">Events</button>
-      <button type="button" class="ed-tab" role="tab" id="tab-stays" aria-controls="panel-stays" aria-selected="false" tabindex="-1" data-tab="stays">Stays</button>
-      <span class="ed-tab ed-tab--soon" aria-disabled="true"><span class="ed-tab__label">Wellness<span class="ed-tab__soon">Soon</span></span></span>
-    </div>
-    <div class="ed-panel" role="tabpanel" id="panel-events" aria-labelledby="tab-events" data-panel="events">
-      <div class="ed-card"><span class="ed-card__img"><img src="assets/images/app/sound-journey.webp" alt="" width="600" height="800" loading="lazy" decoding="async"><span class="ed-card__title">Sound journey with your dog</span></span></div>
-      <div class="ed-card"><span class="ed-card__img"><img src="assets/images/app/pupuccino-hour.webp" alt="" width="600" height="800" loading="lazy" decoding="async"><span class="ed-card__title">Pet Pupuccino Hour: a Valentine’s morning for dog lovers</span></span></div>
-      <div class="ed-card"><span class="ed-card__img"><img src="assets/images/app/dog-cinema-club.webp" alt="" width="600" height="800" loading="lazy" decoding="async"><span class="ed-card__title">Dog Cinema Club</span></span></div>
-      <div class="ed-card"><span class="ed-card__img"><img src="assets/images/app/birthday-pawty.webp" alt="" width="600" height="800" loading="lazy" decoding="async"><span class="ed-card__title">Birthday Pawty for Dogs Who Missed Theirs</span></span></div>
-    </div>
-    <div class="ed-panel" role="tabpanel" id="panel-stays" aria-labelledby="tab-stays" data-panel="stays" hidden>
-      <div class="ed-card"><span class="ed-card__img"><img src="assets/images/app/stay-pier-one.webp" alt="" width="600" height="800" loading="lazy" decoding="async"><span class="ed-card__title">Pier One Sydney Harbour</span></span></div>
-      <div class="ed-card"><span class="ed-card__img"><img src="assets/images/app/stay-shawwood.webp" alt="" width="600" height="800" loading="lazy" decoding="async"><span class="ed-card__title">Shawwood Cottage</span></span></div>
-      <div class="ed-card"><span class="ed-card__img"><img src="assets/images/app/stay-turon-gates.webp" alt="" width="600" height="800" loading="lazy" decoding="async"><span class="ed-card__title">Turon Gates</span></span></div>
-      <div class="ed-card"><span class="ed-card__img"><img src="assets/images/app/stay-cadair.webp" alt="" width="600" height="800" loading="lazy" decoding="async"><span class="ed-card__title">Cadair Cottages</span></span></div>
-    </div>
-  </section>
 
   <!-- 2 — The story ------------------------------------------------------ -->
   <!-- One paragraph. home.js wraps each word so it can darken them in
@@ -376,6 +362,6 @@
 <script src="js/breeds.js?v=20261103"></script>
 <script src="js/profile.js?v=20261129"></script>
 <script src="js/scenes.js?v=20261215i"></script>
-<script src="js/home.js?v=20261221g"></script>
+<script src="js/home.js?v=20261221h"></script>
 </body>
 </html>
