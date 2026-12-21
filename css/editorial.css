@@ -494,7 +494,7 @@ button.ed-tab.is-on { background: var(--ed-btn-bg); }
 /* Cards are drawn like the app's: sharp 3:4 photo in the house grade,
    glass date tag, white heart, title and one quiet line. Not links. */
 .ed-card { cursor: default; }
-.ed-card__img { position: relative; aspect-ratio: 3 / 4 !important; }
+.ed-card__img { position: relative; aspect-ratio: 4 / 5 !important; }
 .house-photo { position: relative; overflow: hidden; isolation: isolate; }
 .house-photo > img { filter: brightness(1.04) contrast(0.95) saturate(0.86) sepia(0.1); }
 .house-photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: rgba(232, 224, 212, 0.07); }
@@ -510,14 +510,11 @@ button.ed-tab.is-on { background: var(--ed-btn-bg); }
 .ed-card__heart { position: absolute; right: 10px; bottom: 10px; z-index: 2; width: 22px; height: 22px; color: #fff; fill: currentColor; }
 .ed-card__title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .ed-card__line { font-size: 14px; }
-.ed-panel[data-panel="stays"] .ed-card__img { aspect-ratio: 3 / 4 !important; }
 @media (min-width: 760px) {
-  .ed-panel { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
-  .ed-panel[data-panel="stays"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .ed-panel[data-panel="stays"] .ed-card__img { aspect-ratio: 3 / 4 !important; }
-  .ed-card__title { font-size: 17px; }
+  .ed-panel, .ed-panel[data-panel="stays"] { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .ed-card__title { font-size: 20px; }
 }
-@media (max-width: 759px) { .ed-card { width: 168px; } }
+@media (max-width: 759px) { .ed-card { width: 200px; } }
 
 /* Smaller type, as asked. */
 .ed-hero__title { font-size: clamp(46px, 7vw, 92px); }
