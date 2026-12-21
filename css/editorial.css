@@ -480,7 +480,7 @@ a { color: inherit; text-decoration: none; }
 }
 .story.ed-story { grid-template-columns: 1fr; }
 .ed-peek__cta { margin-top: 32px; }
-.ed-foot__soon { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; font-size: 15px; color: var(--ed-text2); }
+.ed-foot__soon { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; line-height: 1.3; color: var(--ed-text2); }
 .ed-foot__soon small { font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; }
 .ed-top__link--soon { opacity: 0.6; cursor: default; }
 .ed-top__link--soon:hover { text-decoration: none; opacity: 0.6; }
@@ -556,7 +556,9 @@ button.ed-tab.is-on { background: var(--ed-btn-bg); }
 @media (min-width: 760px) { .ed-card .ed-card__title { left: 18px; right: 18px; bottom: 18px; font-size: 20px; } }
 
 /* "Soon" shares Wellness's baseline, so the pair reads as one label. */
-.ed-tab__label, .ed-foot__soon { display: inline-flex; align-items: baseline; gap: 8px; }
+.ed-tab__label { display: inline-flex; align-items: baseline; gap: 8px; }
+.ed-foot__soon { align-items: center; }
+.ed-foot__soon small { line-height: 1; }
 .ed-tab__soon { line-height: 1; }
 
 /* Hero entries: three columns along the foot of the photograph. */
