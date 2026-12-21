@@ -102,7 +102,7 @@
 <link rel="stylesheet" href="css/home.css?v=20261215i">
 <link rel="stylesheet" href="css/scenes.css?v=20261215i">
 <link rel="stylesheet" href="css/consent.css?v=20261207b">
-<link rel="stylesheet" href="css/editorial.css?v=20261221c">
+<link rel="stylesheet" href="css/editorial.css?v=20261221d">
 <!-- Flags that scripting is on, before anything paints. The reveal
      animation and the word-by-word paragraph are opt-in on this, so the
      page is readable without it. -->
@@ -172,10 +172,8 @@
   </section>
 
   <!-- 3 — Inside Etho ------------------------------------------------- -->
-  <!-- Words on the left, the app on the right: one phone resting on the
-       app's own Home screen (the scene markup from the old showcase, see
-       scenes.css). initPeek() in home.js lifts the app over the photo once
-       the phone is in view. With no script the photo shows instead. -->
+  <!-- Words on the left, the app on the right: the app's Home screen in a
+       phone, as in the approved design. Plain markup, no script. -->
   <section class="ed-peek" data-section="inside" aria-labelledby="peek-title">
     <div class="ed-peek__text">
       <p class="ed-kicker">Inside Etho</p>
@@ -183,167 +181,15 @@
       <p class="ed-peek__copy">Discover events and shared experiences. Enjoy a richer social life with your dog by your side.</p>
       <a class="ed-btn ed-peek__cta" href="https://app.etho.pet/login" data-cta="peek_get_started">Get started</a>
     </div>
-    <div class="showcase__phone ed-peek__phone" data-peek>
-      <div class="showcase__screen">
-          <div class="showcase__slide is-active" data-showcase-slide="0" data-showcase-chapter="0">
-            <img class="showcase__still" src="assets/images/scenes/event-sound-bath.webp"
-                 alt="Dogs and their owners relaxing together on floor cushions at a sound bath event" width="1080" height="1350" loading="eager" decoding="async">
-            <!-- Chapter 1 (events): Roger, an older greyhound and a shy
-                 one. "Picked for Roger" is on screen from the first frame,
-                 real events named by the Events page's own categories
-                 ("Calm and relaxing", "Get out and explore").
-                 The cursor opens the sound bath, reserves a spot and a
-                 confirmation lands. Then the app drops away to the sound
-                 bath's photo and the round starts over. With no script the
-                 photo carries the chapter. -->
-            <div class="scene scene--events" data-scene="events" aria-hidden="true">
-              <span class="sx-soon">Coming soon</span>
-              <div class="scene__app">
-                <div class="sx-home">
-                  <div class="sx-hello">
-                    <p class="sx-greeting">Here’s to a good day</p>
-                    <span class="sx-avatar"><img src="assets/images/scenes/roger.webp" alt="" loading="lazy" decoding="async"></span>
-                  </div>
-                  <p class="sx-headline">Picked for Roger</p>
-                  <div class="sx-rail">
-                    <div class="sx-card">
-                      <div class="sx-photo"><img src="assets/images/scenes/event-sound-bath.webp" alt="" loading="lazy" decoding="async"></div>
-                      <p class="sx-title">Sound bath</p>
-                      <p class="sx-line">Calm and relaxing</p>
-                    </div>
-                    <div class="sx-card">
-                      <div class="sx-photo"><img src="assets/images/scenes/event-pottery-night.webp" alt="" loading="lazy" decoding="async"></div>
-                      <p class="sx-title">Pottery night</p>
-                      <p class="sx-line">Quiet and creative</p>
-                    </div>
-                    <div class="sx-card">
-                      <div class="sx-photo"><img src="assets/images/scenes/event-brunch.webp" alt="" loading="lazy" decoding="async"></div>
-                      <p class="sx-title">Valentine’s brunch</p>
-                      <p class="sx-line">Relaxed and social</p>
-                    </div>
-                    <div class="sx-card">
-                      <div class="sx-photo"><img src="assets/images/scenes/event-waterside-walk.webp" alt="" loading="lazy" decoding="async"></div>
-                      <p class="sx-title">Waterside walk</p>
-                      <p class="sx-line">Get out and explore</p>
-                    </div>
-                  </div>
-
-                  <p class="sx-heading">Meet other dogs</p>
-                  <div class="sx-rail sx-rail--small">
-                    <div class="sx-card">
-                      <div class="sx-photo"><img src="assets/images/scenes/event-dachshunds.webp" alt="" loading="lazy" decoding="async"></div>
-                      <p class="sx-title">Dachshund meetup</p>
-                    </div>
-                    <div class="sx-card">
-                      <div class="sx-photo"><img src="assets/images/scenes/event-pool-club.webp" alt="" loading="lazy" decoding="async"></div>
-                      <p class="sx-title">Dog Pool Club</p>
-                    </div>
-                    <div class="sx-card">
-                      <div class="sx-photo"><img src="assets/images/scenes/event-bed-cinema.webp" alt="" loading="lazy" decoding="async"></div>
-                      <p class="sx-title">Bed cinema</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="sx-subpage sx-subpage--events">
-                  <div class="sx-hello">
-                    <p class="sx-greeting">Events</p>
-                    <span class="sx-avatar"><img src="assets/images/scenes/roger.webp" alt="" loading="lazy" decoding="async"></span>
-                  </div>
-                  <p class="sx-heading sx-heading--first">Calm and relaxing</p>
-                  <div class="sx-railbox" data-target="railbox">
-                    <div class="sx-rail" data-scroll="events">
-                    <div class="sx-card" data-target="soundbath">
-                      <div class="sx-photo"><img src="assets/images/scenes/event-sound-bath.webp" alt="" loading="lazy" decoding="async"></div>
-                      <p class="sx-title">Sound bath</p>
-                      <p class="sx-line">Sat 20 Feb · Sydney</p>
-                    </div>
-                    <div class="sx-card">
-                      <div class="sx-photo"><img src="assets/images/scenes/event-pottery-night.webp" alt="" loading="lazy" decoding="async"></div>
-                      <p class="sx-title">Pottery night</p>
-                      <p class="sx-line">March 2027</p>
-                    </div>
-                    <div class="sx-card">
-                      <div class="sx-photo"><img src="assets/images/scenes/event-brunch.webp" alt="" loading="lazy" decoding="async"></div>
-                      <p class="sx-title">Valentine’s brunch</p>
-                      <p class="sx-line">Paddington</p>
-                    </div>
-                    <div class="sx-card">
-                      <div class="sx-photo"><img src="assets/images/scenes/event-waterside-walk.webp" alt="" loading="lazy" decoding="async"></div>
-                      <p class="sx-title">Waterside walk</p>
-                      <p class="sx-line">Coming soon</p>
-                    </div>
-                    </div>
-                  </div>
-                  <p class="sx-heading">Meet other dogs</p>
-                  <div class="sx-rail sx-rail--small">
-                    <div class="sx-card">
-                      <div class="sx-photo"><img src="assets/images/scenes/event-dachshunds.webp" alt="" loading="lazy" decoding="async"></div>
-                      <p class="sx-title">Dachshund meetup</p>
-                    </div>
-                    <div class="sx-card">
-                      <div class="sx-photo"><img src="assets/images/scenes/event-pool-club.webp" alt="" loading="lazy" decoding="async"></div>
-                      <p class="sx-title">Dog Pool Club</p>
-                    </div>
-                    <div class="sx-card">
-                      <div class="sx-photo"><img src="assets/images/scenes/event-bed-cinema.webp" alt="" loading="lazy" decoding="async"></div>
-                      <p class="sx-title">Bed cinema</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="sx-subpage sx-subpage--stays">
-                  <div class="sx-hello">
-                    <p class="sx-greeting">Stays</p>
-                    <span class="sx-avatar"><img src="assets/images/scenes/roger.webp" alt="" loading="lazy" decoding="async"></span>
-                  </div>
-                  <div class="sx-tcards">
-                    <div class="sx-tcard">
-                      <div class="sx-tcard__photo"><img class="sx-focus-cabin" src="assets/images/scenes/stay-cabin.webp?v=2" alt="" loading="lazy" decoding="async"></div>
-                      <div><p class="sx-title">Tiny Cabin Blue Mountains</p><p class="sx-line">2 nights<br>Free pupcake</p></div>
-                    </div>
-                    <div class="sx-tcard">
-                      <div class="sx-tcard__photo"><img class="sx-focus-hotel" src="assets/images/scenes/stay-hotel.webp" alt="" loading="lazy" decoding="async"></div>
-                      <div><p class="sx-title">Palm Beach Hotel</p><p class="sx-line">Beachfront rooms<br>Dogs on the sand</p></div>
-                    </div>
-                    <div class="sx-tcard">
-                      <div class="sx-tcard__photo"><img class="sx-focus-farm" src="assets/images/scenes/stay-farm.webp?v=2" alt="" loading="lazy" decoding="async"></div>
-                      <div><p class="sx-title">Conto’s Farm Stay</p><p class="sx-line">Cottage in Central Coast<br>Paddocks to roam</p></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="sx-navcap" aria-hidden="true">
-                  <div class="sx-navcap__v sx-navcap__v--all"><span class="sx-navcap__pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2.4"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2.4"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2.4"/><rect x="13" y="13" width="7.5" height="7.5" rx="2.4"/></svg><span>All</span></span><span class="sx-navcap__peek" data-target="nav-events"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="sxi-ev2"><rect width="24" height="24" fill="#fff"/><path d="M12 9.2l1.1 2.7 2.7 1.1-2.7 1.1L12 16.8l-1.1-2.7L8.2 13l2.7-1.1z" fill="#000"/></mask><rect x="3" y="4.5" width="18" height="16.5" rx="4.2" mask="url(#sxi-ev2)"/><path d="M8 2.8v3.4M16 2.8v3.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></div>
-                  <div class="sx-navcap__v sx-navcap__v--events"><span class="sx-navcap__peek"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2.4"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2.4"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2.4"/><rect x="13" y="13" width="7.5" height="7.5" rx="2.4"/></svg></span><span class="sx-navcap__pill"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="sxi-ev4"><rect width="24" height="24" fill="#fff"/><path d="M12 9.2l1.1 2.7 2.7 1.1-2.7 1.1L12 16.8l-1.1-2.7L8.2 13l2.7-1.1z" fill="#000"/></mask><rect x="3" y="4.5" width="18" height="16.5" rx="4.2" mask="url(#sxi-ev4)"/><path d="M8 2.8v3.4M16 2.8v3.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Events</span></span><span class="sx-navcap__peek" data-target="nav-stays"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 3.6a2.4 2.4 0 0 1 2.8 0l6.4 4.7c.8.6 1.2 1.5 1.2 2.4V18a3 3 0 0 1-3 3h-3v-5.5h-4V21H6a3 3 0 0 1-3-3v-7.3c0-.9.4-1.8 1.2-2.4z"/></svg></span></div>
-                  <div class="sx-navcap__v sx-navcap__v--stays"><span class="sx-navcap__peek" data-target="nav-back"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="sxi-ev6"><rect width="24" height="24" fill="#fff"/><path d="M12 9.2l1.1 2.7 2.7 1.1-2.7 1.1L12 16.8l-1.1-2.7L8.2 13l2.7-1.1z" fill="#000"/></mask><rect x="3" y="4.5" width="18" height="16.5" rx="4.2" mask="url(#sxi-ev6)"/><path d="M8 2.8v3.4M16 2.8v3.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="sx-navcap__pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 3.6a2.4 2.4 0 0 1 2.8 0l6.4 4.7c.8.6 1.2 1.5 1.2 2.4V18a3 3 0 0 1-3 3h-3v-5.5h-4V21H6a3 3 0 0 1-3-3v-7.3c0-.9.4-1.8 1.2-2.4z"/></svg><span>Stays</span></span><span class="sx-navcap__peek"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="sxi-bu8"><rect width="24" height="24" fill="#fff"/><ellipse cx="5.9" cy="12.4" rx="1.3" ry="2.2" transform="rotate(25 5.9 12.4)" fill="#000"/><ellipse cx="15.9" cy="6.3" rx="0.8" ry="1.2" transform="rotate(25 15.9 6.3)" fill="#000"/></mask><g mask="url(#sxi-bu8)"><circle cx="9.3" cy="14.7" r="7.3"/><circle cx="17.7" cy="7" r="4.1"/><circle cx="19.6" cy="18.4" r="2.5"/></g></svg></span></div>
-                </div>
-              </div>
-
-              <div class="scene__sheet">
-                <div class="scene__page scene__page--service">
-                  <div class="sx-hero"><img src="assets/images/scenes/event-sound-bath.webp" alt="" loading="lazy" decoding="async"></div>
-                  <p class="sx-meta"><span>Etho</span>Sydney</p>
-                  <p class="sx-big">Sound bath</p>
-                  <p class="sx-line">A calm moment together</p>
-                  <p class="sx-line sx-line--when">Sat 20 Feb · 9:00am or 12:00pm</p>
-                  <p class="sx-price">$59</p>
-                  <div class="sx-button" data-target="buy"><span>Reserve a spot</span></div>
-                </div>
-
-                <div class="scene__page scene__page--done">
-                  <span class="sx-done"><svg viewBox="0 0 48 48"><path d="M14 25l7 7 13-15"/></svg></span>
-                  <p class="sx-big">You’re in</p>
-                  <div class="sx-booking">
-                    <span class="sx-thumb"><img src="assets/images/scenes/event-sound-bath.webp" alt="" loading="lazy" decoding="async"></span>
-                    <div><p class="sx-title">Sound bath</p><p class="sx-line">Saturday 20 Feb · Sydney</p></div>
-                  </div>
-                </div>
-              </div>
-
-              <svg class="scene__cursor" viewBox="0 0 18 23"><path d="M2 1.5V19l4.6-4.2 3 6.8 3-1.3-2.9-6.7H16z"/></svg>
-            </div>
-          </div>
+    <div class="ed-phone" data-peek role="img" aria-label="The Etho app's home screen: Picked for Roger, and Meet other dogs">
+      <div style="padding:calc(28px * var(--k)) calc(16px * var(--k)) 0" aria-hidden="true">
+        <div style="display:flex;justify-content:space-between;align-items:center"><p style="margin:0;font-size:calc(13px * var(--k));font-weight:600;letter-spacing:-0.02em">Here’s to a good day</p><span style="width:calc(30px * var(--k));height:calc(30px * var(--k));border-radius:50%;overflow:hidden;display:block;background:#e4e2de"><img src="assets/images/scenes/stay-hotel.webp" alt="" width="60" height="60" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block"></span></div>
+        <p style="margin:calc(22px * var(--k)) 0 calc(12px * var(--k));font-size:calc(24px * var(--k));font-weight:600;letter-spacing:-0.04em;line-height:1.05">Picked for Roger</p>
+        <div style="display:flex;gap:calc(10px * var(--k))"><div style="flex:none;width:calc(118px * var(--k))"><div style="position:relative;aspect-ratio:4 / 5;border-radius:3px;overflow:hidden;background:#e4e2de"><img src="assets/images/scenes/event-sound-bath.webp" alt="" width="240" height="300" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block"><span style="position:absolute;top:calc(8px * var(--k));left:calc(8px * var(--k));background:rgba(255,255,255,0.78);border-radius:999px;padding:calc(3px * var(--k)) calc(8px * var(--k));font-size:calc(9px * var(--k));font-weight:600;color:#323031">Coming soon</span></div><p style="margin:calc(7px * var(--k)) 0 0;font-size:calc(12px * var(--k));font-weight:600;letter-spacing:-0.02em">Sound bath</p><p style="margin:calc(2px * var(--k)) 0 0;font-size:calc(10px * var(--k));color:rgba(50,48,49,0.62)">Calm and relaxing</p></div><div style="flex:none;width:calc(118px * var(--k))"><div style="position:relative;aspect-ratio:4 / 5;border-radius:3px;overflow:hidden;background:#e4e2de"><img src="assets/images/scenes/event-pottery-night.webp" alt="" width="240" height="300" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block"></div><p style="margin:calc(7px * var(--k)) 0 0;font-size:calc(12px * var(--k));font-weight:600;letter-spacing:-0.02em">Pottery night</p><p style="margin:calc(2px * var(--k)) 0 0;font-size:calc(10px * var(--k));color:rgba(50,48,49,0.62)">Quiet and creative</p></div><div style="flex:none;width:calc(118px * var(--k))"><div style="position:relative;aspect-ratio:4 / 5;border-radius:3px;overflow:hidden;background:#e4e2de"><img src="assets/images/scenes/event-waterside-walk.webp" alt="" width="240" height="300" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block"></div><p style="margin:calc(7px * var(--k)) 0 0;font-size:calc(12px * var(--k));font-weight:600;letter-spacing:-0.02em">Waterside walk</p><p style="margin:calc(2px * var(--k)) 0 0;font-size:calc(10px * var(--k));color:rgba(50,48,49,0.62)">Get out and explore</p></div></div>
+        <p style="margin:calc(22px * var(--k)) 0 calc(10px * var(--k));font-size:calc(15px * var(--k));font-weight:600;letter-spacing:-0.03em">Meet other dogs</p>
+        <div style="display:flex;gap:calc(10px * var(--k))"><div style="flex:none;width:calc(118px * var(--k))"><div style="position:relative;aspect-ratio:4 / 5;border-radius:3px;overflow:hidden;background:#e4e2de"><img src="assets/images/scenes/event-dachshunds.webp" alt="" width="240" height="300" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block"></div><p style="margin:calc(7px * var(--k)) 0 0;font-size:calc(12px * var(--k));font-weight:600;letter-spacing:-0.02em">Dachshund meetup</p><p style="margin:calc(2px * var(--k)) 0 0;font-size:calc(10px * var(--k));color:rgba(50,48,49,0.62)">Coming soon</p></div><div style="flex:none;width:calc(118px * var(--k))"><div style="position:relative;aspect-ratio:4 / 5;border-radius:3px;overflow:hidden;background:#e4e2de"><img src="assets/images/scenes/event-brunch.webp" alt="" width="240" height="300" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block"></div><p style="margin:calc(7px * var(--k)) 0 0;font-size:calc(12px * var(--k));font-weight:600;letter-spacing:-0.02em">Brunch with the pack</p><p style="margin:calc(2px * var(--k)) 0 0;font-size:calc(10px * var(--k));color:rgba(50,48,49,0.62)">Relaxed and social</p></div><div style="flex:none;width:calc(118px * var(--k))"><div style="position:relative;aspect-ratio:4 / 5;border-radius:3px;overflow:hidden;background:#e4e2de"><img src="assets/images/scenes/event-pool-club.webp" alt="" width="240" height="300" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block"></div><p style="margin:calc(7px * var(--k)) 0 0;font-size:calc(12px * var(--k));font-weight:600;letter-spacing:-0.02em">Pool club</p><p style="margin:calc(2px * var(--k)) 0 0;font-size:calc(10px * var(--k));color:rgba(50,48,49,0.62)">Cool off together</p></div></div>
       </div>
+      <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:calc(52px * var(--k));background:#F7F5F0;border-top:1px solid rgba(50,48,49,0.14);display:flex;justify-content:space-around;align-items:center;font-size:calc(10px * var(--k));font-weight:600;color:rgba(50,48,49,0.62)"><span style="color:#323031">Home</span><span>Events</span><span>Stays</span><span>Booked</span></div>
     </div>
   </section>
 
@@ -549,6 +395,6 @@
 <script src="js/breeds.js?v=20261103"></script>
 <script src="js/profile.js?v=20261129"></script>
 <script src="js/scenes.js?v=20261215i"></script>
-<script src="js/home.js?v=20261221c"></script>
+<script src="js/home.js?v=20261221d"></script>
 </body>
 </html>

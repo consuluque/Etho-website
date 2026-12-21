@@ -311,25 +311,3 @@ document.querySelectorAll('[data-showcase]').forEach(initShowcase);
     { rootMargin: '-72px 0px 0px 0px', threshold: 0 }
   ).observe(hero);
 })();
-
-/* ---------------------------------------------------------------
-   Inside Etho: the phone
-
-   One phone showing the app's own Home screen. It rests on that screen,
-   as drawn in the design: when the phone scrolls into view the app
-   rises over the photo once and stays. (The scene's longer story, with
-   the cursor and the ticket sheet, is for the product showcase; see
-   the showcase-scenes skill.)
-   --------------------------------------------------------------- */
-(function initPeek() {
-  const phone = document.querySelector('[data-peek]');
-  const scene = phone && phone.querySelector('[data-scene]');
-  if (!scene) return;
-  const show = () => scene.classList.add('s-app');
-  if (!('IntersectionObserver' in window)) { show(); return; }
-  new IntersectionObserver(([entry], obs) => {
-    if (!entry.isIntersecting) return;
-    show();
-    obs.disconnect();
-  }, { threshold: 0.35 }).observe(phone);
-})();
