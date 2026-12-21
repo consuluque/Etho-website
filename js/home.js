@@ -311,3 +311,34 @@ document.querySelectorAll('[data-showcase]').forEach(initShowcase);
     { rootMargin: '-72px 0px 0px 0px', threshold: 0 }
   ).observe(hero);
 })();
+
+/* ---------------------------------------------------------------
+   Explore tabs: Events | Stays | Wellness
+
+   Without script the tabs are plain links into the app. With it, a tap
+   switches the listings shown below; the cards themselves still go
+   straight to that part of the app.
+   --------------------------------------------------------------- */
+(function initExploreTabs() {
+  const root = document.querySelector('[data-explore]');
+  if (!root) return;
+  const tabs = [...root.querySelectorAll('[data-tab]')];
+  const panels = [...root.querySelectorAll('[data-panel]')];
+  const show = (name, focus) => {
+    tabs.forEach((t) => {
+      const on = t.dataset.tab === name;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+    panels.forEach((p) => { p.hidden = p.dataset.panel !== name; });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', (e) => { e.preventDefault(); show(t.dataset.tab); });
+    t.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length].dataset.tab, true); }
+    });
+  });
+})();
