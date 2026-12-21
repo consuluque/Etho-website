@@ -311,3 +311,22 @@ document.querySelectorAll('[data-showcase]').forEach(initShowcase);
     { rootMargin: '-72px 0px 0px 0px', threshold: 0 }
   ).observe(hero);
 })();
+
+/* ---------------------------------------------------------------
+   Inside Etho: the phone
+
+   One phone playing the app's own Home screen. The scene runs only
+   while the phone is on screen, and starts from its first beat each
+   time it comes back (scenes.js; reduced motion holds the last frame).
+   --------------------------------------------------------------- */
+(function initPeek() {
+  const phone = document.querySelector('[data-peek]');
+  const el = phone && phone.querySelector('[data-scene]');
+  if (!el || !window.EthoScenes) return;
+  const scene = window.EthoScenes.create(el);
+  if (!('IntersectionObserver' in window)) { scene.play(); return; }
+  new IntersectionObserver(
+    ([entry]) => { if (entry.isIntersecting) scene.play(); else scene.stop(); },
+    { threshold: 0.35 }
+  ).observe(phone);
+})();
