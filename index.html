@@ -102,7 +102,7 @@
 <link rel="stylesheet" href="css/home.css?v=20261215i">
 <link rel="stylesheet" href="css/scenes.css?v=20261215i">
 <link rel="stylesheet" href="css/consent.css?v=20261207b">
-<link rel="stylesheet" href="css/editorial.css?v=20261221i">
+<link rel="stylesheet" href="css/editorial.css?v=20261221j">
 <!-- Flags that scripting is on, before anything paints. The reveal
      animation and the word-by-word paragraph are opt-in on this, so the
      page is readable without it. -->
@@ -124,8 +124,6 @@
       <a class="ed-top__link ed-top__link--cat" href="https://app.etho.pet/explore/events" data-cta="nav_events">Events</a>
       <a class="ed-top__link ed-top__link--cat" href="https://app.etho.pet/explore/travel" data-cta="nav_stays">Stays</a>
       <span class="ed-top__link ed-top__link--cat ed-top__link--soon" aria-disabled="true">Wellness</span>
-      <a class="ed-top__link ed-top__link--login" href="https://app.etho.pet/login" data-cta="nav_log_in">Log in</a>
-      <a class="ed-btn ed-btn--small ed-top__cta" href="https://app.etho.pet/login" data-cta="nav_get_started">Get started</a>
     </nav>
   </header>
 
@@ -182,7 +180,6 @@
   <section class="ed-peek" data-section="inside" aria-labelledby="peek-title">
     <div class="ed-peek__text">
       <h2 class="ed-peek__title" id="peek-title">A good life is made of good days</h2>
-      <a class="ed-btn ed-peek__cta" href="https://app.etho.pet/login" data-cta="peek_get_started">Get started</a>
     </div>
     <div class="ed-phone" role="img" aria-label="The Etho app's Explore screen: Explore new experiences, with Sound journey with your dog and Pet Pupuccino Hour, then Events this month">
       <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,#E6E5E3 0%,#FBFBFB 23.5%,#FCFCFC 100%);overflow:hidden">
@@ -222,6 +219,9 @@
     </nav>
   </footer>
 </div>
+
+<!-- The one Get started: pinned to the foot of the screen from the first paint to the last scroll, at every width. -->
+<a class="ed-btn ed-cta" href="https://app.etho.pet/login" data-cta="sticky_get_started">Get started</a>
 
 <!-- The dog profile modal. profile.js opens it the moment a waitlist
      email is submitted and posts the answers to /api/profile. One

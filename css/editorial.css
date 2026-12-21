@@ -522,3 +522,22 @@ button.ed-tab.is-on { background: var(--ed-btn-bg); }
 .ed-phone { background: transparent; }
 
 .ed-story .story__copy { font-size: clamp(22px, 2.5vw, 34px); max-width: 40ch; }
+
+/* The one Get started, pinned to the foot of the screen at every width. */
+.ed-cta {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 60;
+  transform: translateX(-50%);
+  min-height: 52px;
+  padding: 0 44px;
+  box-shadow: 0 8px 24px rgba(14, 15, 12, 0.22);
+}
+@media (max-width: 759px) {
+  .ed-cta { width: calc(100% - 32px); max-width: 420px; }
+  /* The cookie banner sits at the foot on a phone: the button rides above it. */
+  body:has(> .consent:not([hidden])) .ed-cta { bottom: calc(84px + env(safe-area-inset-bottom)); }
+}
+.foot.ed-foot { padding-bottom: 104px; }
+.ed-top__links { gap: 20px; }
