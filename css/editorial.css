@@ -517,6 +517,8 @@ button.ed-tab.is-on { background: var(--ed-btn-bg); }
 @media (max-width: 759px) { .ed-card { width: 200px; } }
 
 /* Smaller type, as asked. */
-.ed-hero__title { font-size: clamp(46px, 7vw, 92px); }
+.ed-hero__title { font-size: clamp(40px, 5.4vw, 72px); }
 .ed-peek__title { font-size: clamp(28px, 3.4vw, 44px); max-width: 16ch; }
 .ed-phone { background: transparent; }
+
+.ed-story .story__copy { font-size: clamp(22px, 2.5vw, 34px); max-width: 40ch; }
