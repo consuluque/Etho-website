@@ -541,3 +541,20 @@ button.ed-tab.is-on { background: var(--ed-btn-bg); }
 }
 .foot.ed-foot { padding-bottom: 104px; }
 .ed-top__links { gap: 20px; }
+
+/* Listings: photo with the title on it, one flat dark tint over every photo
+   so events and stays read as one set. No tags, hearts or extra lines. */
+.ed-card__img { position: relative; display: block; aspect-ratio: 4 / 5 !important; border-radius: var(--ed-radius); overflow: hidden; background: #e4e2de; }
+.ed-card__img img { filter: saturate(0.9); }
+.ed-card__img::after { content: ""; position: absolute; inset: 0; background: rgba(14, 15, 12, 0.42); pointer-events: none; }
+.ed-card:hover .ed-card__img img { transform: none; }
+.ed-card .ed-card__title {
+  position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 2; margin: 0;
+  color: #FFFFFF; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2;
+  display: block; overflow: visible;
+}
+@media (min-width: 760px) { .ed-card .ed-card__title { left: 18px; right: 18px; bottom: 18px; font-size: 20px; } }
+
+/* "Soon" shares Wellness's baseline, so the pair reads as one label. */
+.ed-tab__label, .ed-foot__soon { display: inline-flex; align-items: baseline; gap: 8px; }
+.ed-tab__soon { line-height: 1; }

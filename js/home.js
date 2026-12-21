@@ -300,16 +300,11 @@ document.querySelectorAll('[data-showcase]').forEach(initShowcase);
    --------------------------------------------------------------- */
 (function initMasthead() {
   const bar = document.querySelector('[data-ed-top]');
-  const hero = document.querySelector('.hero');
   if (!bar) return;
-  if (!hero || !('IntersectionObserver' in window)) {
-    bar.classList.add('is-solid');
-    return;
-  }
-  new IntersectionObserver(
-    ([entry]) => bar.classList.toggle('is-solid', !entry.isIntersecting),
-    { rootMargin: '-72px 0px 0px 0px', threshold: 0 }
-  ).observe(hero);
+  // Solid as soon as the page moves, so the logo never sits on the headline.
+  const update = () => bar.classList.toggle('is-solid', window.scrollY > 24);
+  update();
+  window.addEventListener('scroll', update, { passive: true });
 })();
 
 /* ---------------------------------------------------------------
