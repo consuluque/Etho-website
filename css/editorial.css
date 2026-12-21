@@ -1,0 +1,364 @@
+/* ---------------------------------------------------------------
+   editorial.css — the homepage in the app's editorial style.
+
+   Loaded last on index.html, so it restyles what styles.css, landing.css
+   and home.css drew without touching them (the other pages still use
+   those). Same rules as the app: Manrope throughout, sharp corners,
+   hairlines instead of boxes, small-caps kickers, one flat black
+   button, one big photograph, space doing the work.
+
+   Colours are the site tokens from styles.css (--page, --ink, --rule).
+   Dark mode follows the visitor's system setting, as a soft ink
+   palette rather than an inversion.
+   --------------------------------------------------------------- */
+
+:root {
+  --ed-gutter: clamp(20px, 5vw, 64px);
+  --ed-max: 1280px;
+  --ed-radius: 4px;
+  --ed-text2: rgba(50, 48, 49, 0.62);
+  --ed-hairline: var(--rule);
+  --ed-btn-bg: #0E0F0C;
+  --ed-btn-fg: #FFFFFF;
+}
+
+/* Unlit words in the story paragraph; lit ones take the ink. */
+.story__word { color: rgba(50, 48, 49, 0.28); }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #141518;
+    --ink: #ECEAE6;
+    --ed-text2: rgba(236, 234, 230, 0.66);
+    --ed-hairline: rgba(236, 234, 230, 0.14);
+    --ed-btn-bg: #ECEAE6;
+    --ed-btn-fg: #141518;
+    color-scheme: dark;
+  }
+  .ed-top__mark img,
+  .ed-foot .foot__logo { filter: invert(1) brightness(1.1); }
+  .story__word { color: rgba(236, 234, 230, 0.30); }
+  .story__word.is-lit { color: var(--ink); }
+  .consent { background: rgba(20, 21, 24, 0.78); color: #ECEAE6; border-color: rgba(236, 234, 230, 0.14); }
+  .consent__btn, .consent__btn--yes, .consent__btn:hover { color: #ECEAE6; }
+}
+
+body { font-family: 'Manrope', sans-serif; }
+
+a { color: inherit; text-decoration: none; }
+
+/* A visible focus ring everywhere. */
+.page a:focus-visible,
+.page button:focus-visible,
+.sticky-cta a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Small caps, +0.09em tracking: the app's kicker. */
+.ed-kicker {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ed-text2);
+}
+
+/* The one button: flat, sharp, short verb. */
+.ed-btn,
+.launch-cta__primary.ed-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 32px;
+  border: 0;
+  border-radius: var(--ed-radius);
+  background: var(--ed-btn-bg);
+  color: var(--ed-btn-fg);
+  font-family: 'Manrope', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  cursor: pointer;
+  transition: opacity 150ms var(--ease);
+}
+.ed-btn:hover { opacity: 0.86; }
+.ed-btn--small { min-height: 44px; padding: 0 20px; font-size: 14px; }
+
+/* ---------------------------------------------------------------
+   Masthead
+   --------------------------------------------------------------- */
+
+.ed-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  max-width: var(--ed-max);
+  margin: 0 auto;
+  padding: 14px var(--ed-gutter);
+  border-bottom: 1px solid var(--ed-hairline);
+}
+.ed-top__mark { display: inline-flex; align-items: center; min-height: 44px; }
+.ed-top__mark img { display: block; height: 24px; width: auto; }
+.ed-top__links { display: flex; align-items: center; gap: 24px; }
+.ed-top__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ed-text2);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--ed-hairline);
+}
+.ed-top__link:hover { color: var(--ink); text-decoration-color: currentColor; }
+@media (max-width: 420px) {
+  .ed-top__links { gap: 12px; }
+  .ed-btn--small { padding: 0 16px; }
+}
+
+/* ---------------------------------------------------------------
+   Hero: headline on the page, the photograph beneath
+   --------------------------------------------------------------- */
+
+.hero.ed-hero {
+  display: block;
+  min-height: 0;
+  overflow: visible;
+  background: none;
+  width: 100%;
+  max-width: var(--ed-max);
+  margin: 0 auto;
+  padding: clamp(40px, 7vw, 96px) var(--ed-gutter) 0;
+}
+
+.ed-hero__text { display: flex; flex-direction: column; gap: 20px; }
+
+.ed-hero__title {
+  margin: 0;
+  max-width: 14ch;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 600;
+  font-size: clamp(44px, 9.2vw, 132px);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.ed-hero__foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  margin-top: clamp(8px, 2vw, 24px);
+}
+.ed-hero__sub {
+  margin: 0;
+  font-size: clamp(17px, 1.7vw, 22px);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--ed-text2);
+}
+.ed-hero .access-slot { align-items: flex-start; }
+.ed-hero .launch-cta { justify-content: flex-start; }
+
+.ed-hero__frame {
+  position: relative;
+  margin: clamp(32px, 5vw, 64px) 0 0;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--ed-radius);
+  background-color: #6c6866;
+  background-image: image-set(url('../assets/images/hero-poster.webp') type('image/webp'), url('../assets/images/hero-poster.jpg') type('image/jpeg'));
+  background-size: cover;
+  background-position: 50% 30%;
+}
+/* One house look over the photograph: soft, a little warm. */
+.ed-hero__frame .hero__media {
+  object-position: 50% 30%;
+  filter: saturate(0.92) contrast(0.97) sepia(0.06);
+}
+
+@media (min-width: 760px) {
+  .ed-hero__text {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
+    column-gap: 48px;
+    align-items: end;
+  }
+  .ed-hero__text .ed-kicker { grid-column: 1 / -1; }
+  .ed-hero__title { grid-column: 1; }
+  .ed-hero__foot { grid-column: 2; margin: 0 0 clamp(8px, 1.2vw, 20px); }
+  .ed-hero__frame { aspect-ratio: 16 / 9; }
+}
+@media (min-width: 760px) and (max-height: 700px) {
+  .ed-hero__frame { aspect-ratio: 2 / 1; }
+}
+
+/* ---------------------------------------------------------------
+   Story: a label in the margin, the paragraph beside it
+   --------------------------------------------------------------- */
+
+.story.ed-story {
+  max-width: var(--ed-max);
+  padding: clamp(72px, 12vw, 160px) var(--ed-gutter);
+  display: grid;
+  gap: 20px;
+}
+.ed-story .story__copy {
+  width: 100%;
+  max-width: 28ch;
+  margin: 0;
+  font-size: clamp(26px, 3.6vw, 52px);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+}
+@media (min-width: 900px) {
+  .story.ed-story { grid-template-columns: minmax(140px, 1fr) minmax(0, 4fr); gap: 48px; }
+  .ed-story__label { padding-top: 0.9em; }
+  .ed-story .story__copy { max-width: 30ch; }
+}
+
+/* ---------------------------------------------------------------
+   Cards: three 3:4 photographs, hairline above
+   --------------------------------------------------------------- */
+
+.ed-cards {
+  width: 100%;
+  max-width: var(--ed-max);
+  margin: 0 auto;
+  padding: 0 var(--ed-gutter) clamp(72px, 12vw, 160px);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 56px;
+}
+.ed-card { display: flex; flex-direction: column; gap: 12px; }
+.ed-card__photo {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--ed-radius);
+  background: rgba(50, 48, 49, 0.08);
+  margin-bottom: 8px;
+}
+.ed-card__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.92) contrast(0.97) sepia(0.05);
+}
+.ed-card__title {
+  margin: 0;
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.ed-card__text {
+  margin: 0;
+  max-width: 36ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ed-text2);
+}
+@media (min-width: 760px) {
+  .ed-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  /* A touch of rhythm: the middle card drops, like a magazine spread. */
+  .ed-card:nth-child(2) { margin-top: 64px; }
+}
+
+/* ---------------------------------------------------------------
+   Footer: hairline, three small-caps groups
+   --------------------------------------------------------------- */
+
+.foot.ed-foot {
+  max-width: var(--ed-max);
+  align-items: stretch;
+  text-align: left;
+  flex-direction: column;
+  gap: clamp(40px, 7vw, 72px);
+  margin-top: 0;
+  padding: clamp(40px, 6vw, 72px) var(--ed-gutter) calc(clamp(48px, 8vw, 96px) + 88px);
+  border-top: 1px solid var(--ed-hairline);
+  /* The hairline spans the gutters, not the full screen. */
+  width: calc(100% - 2 * var(--ed-gutter));
+  padding-left: 0;
+  padding-right: 0;
+}
+.ed-foot__brand { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.ed-foot .foot__logo { width: 110px; }
+.ed-foot .foot__tagline {
+  max-width: 16ch;
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.ed-foot__links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 24px;
+  align-items: start;
+  text-align: left;
+}
+.ed-foot__group { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+.ed-foot__group .ed-kicker { margin-bottom: 8px; }
+.ed-foot__group a,
+.ed-foot__group .consent-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--ink);
+  cursor: pointer;
+}
+.ed-foot__group a:hover,
+.ed-foot__group .consent-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 900px) {
+  .foot.ed-foot {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .ed-foot__links { grid-template-columns: repeat(3, auto); gap: 48px; }
+}
+
+/* ---------------------------------------------------------------
+   Pinned button: flat black, the only thing floating on the page
+   --------------------------------------------------------------- */
+
+.sticky-cta--form { padding: 16px var(--ed-gutter) calc(16px + env(safe-area-inset-bottom)); }
+.sticky-cta--form .sticky-cta__slot { width: 100%; max-width: none; }
+.sticky-cta--form .launch-cta { justify-content: stretch; }
+.sticky-cta--form .launch-cta__primary.ed-btn {
+  width: 100%;
+  background: var(--ed-btn-bg);
+  color: var(--ed-btn-fg);
+  box-shadow: none;
+}
+@media (min-width: 760px) {
+  .sticky-cta--form { left: auto; right: 0; width: auto; padding: 24px var(--ed-gutter); }
+  .sticky-cta--form .sticky-cta__slot { width: auto; }
+  .sticky-cta--form .launch-cta__primary.ed-btn { width: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-btn { transition: none; }
+}
